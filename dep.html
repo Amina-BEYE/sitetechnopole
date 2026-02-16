@@ -1,0 +1,2226 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réserve Naturelle du Lac du Technopole - Dakar</title>
+    <meta name="description"
+        content="Découvrez la réserve naturelle du Lac du Technopole à Dakar, un site écologique exceptionnel abritant une biodiversité unique.">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Open+Sans:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #2a6b3f;
+            --secondary-color: #4a8c5e;
+            --accent-color: #f8b400;
+            --light-color: #f5f9f6;
+            --dark-color: #1a2e22;
+            --text-color: #333;
+            --text-light: #777;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: 90px;
+        }
+
+        .navbar-brand {
+            margin-left: -65px;
+        }
+
+
+        .navbar-brand img {
+            /* Augmenté de 60px à 100px */
+            width: 70px;
+            /* Ajouté pour correspondre à la hauteur */
+        }
+
+        .navbar {
+
+            padding: 3px 0;
+            /* Augmenté de 15px à 25px */
+        }
+
+        .nav-link {
+            color: var(--dark-color);
+            font-weight: 700;
+            margin: 0 10px;
+            position: relative;
+            padding-left: 6px;
+            margin-right: 4px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-color);
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover:after,
+        .nav-link.active:after {
+            width: 100%;
+        }
+
+        /* Style pour le logo */
+        .logo-img {
+            height: 80px;
+            width: auto;
+        }
+
+
+
+        .nav-main-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            color: #2a6b3f;
+            /* Couleur verte comme dans votre thème */
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            position: relative;
+            display: inline-block;
+            line-height: 1.1;
+        }
+
+        .nav-main-title:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 100%;
+            height: 2px;
+            background-color: #f8b400;
+            /* Couleur accent comme dans votre thème */
+            transform: scaleX(0.8);
+            transform-origin: left center;
+            transition: transform 0.3s ease;
+        }
+
+
+        /* Barre de recherche navbar */
+        .nav-search {
+            margin-left: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box {
+            width: 180px;
+            transition: width 0.3s;
+        }
+
+        .search-box:focus-within {
+            width: 220px;
+        }
+
+        .search-box .form-control {
+            border-radius: 20px 0 0 20px;
+            border-right: none;
+            height: 36px;
+            font-size: 0.9rem;
+        }
+
+        .search-box .btn-search {
+            border-radius: 0 20px 20px 0;
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            padding: 0 12px;
+            height: 36px;
+        }
+
+        /* Version mobile */
+        @media (max-width: 992px) {
+            .nav-search {
+                margin: 10px 0 0 0;
+                width: 100%;
+            }
+
+            .search-box {
+                width: 100% !important;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)), url('img/lac.webp') no-repeat center center;
+            background-size: cover;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* ...existing code... */
+        .hero h1 {
+            font-size: 2rem;
+            margin-bottom: 14px;
+            font-weight: 700;
+            text-shadow:
+                0 0 12px #2a6b3f,
+                /* Vert brillant */
+                2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1rem;
+            margin-bottom: 18px;
+            text-shadow:
+                0 0 8px #2a6b3f,
+                /* Vert brillant */
+                1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        /* ...existing code... */
+
+        .btn-primary {
+            background-color: #0077b6;
+            /* Bleu similaire au logo */
+            border-color: #0077b6;
+            padding: 12px 30px;
+            /* Légèrement plus grand */
+            border-radius: 30px;
+            font-weight: 600;
+            /* Plus gras */
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+            /* Espacement des lettres */
+        }
+
+        .btn-primary:hover {
+            background-color: #4a8c5e;
+            /* Vert légèrement plus foncé au survol */
+            border-color: #4a8c5e;
+            transform: translateY(-3px);
+            /* Effet de levée plus prononcé */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            /* Ombre au survol */
+        }
+
+        /* Styles pour la carte interactive */
+        /* Styles pour la carte interactive des lacs */
+        .carte-lacs-container {
+            position: relative;
+            background-color: #e9f5ec;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .carte-image {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .lac-point {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background-color: var(--primary-color);
+            border: 3px solid white;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 0 0 rgba(42, 107, 63, 0.5);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .lac-point:hover,
+        .lac-point.active {
+            transform: scale(1.2);
+            box-shadow: 0 0 0 8px rgba(42, 107, 63, 0.2);
+            background-color: var(--accent-color);
+        }
+
+        .lac-etiquette {
+            position: absolute;
+            background-color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 9;
+            white-space: nowrap;
+        }
+
+        .lac-etiquette:hover,
+        .lac-etiquette.active {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .lac-details {
+            background-color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            height: 100%;
+        }
+
+        .lac-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .lac-nom {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+            text-align: center;
+            color: var(--primary-color);
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--accent-color);
+            margin: 15px auto;
+        }
+
+        /* Cards */
+        .card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            margin-bottom: 30px;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .card-title {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+
+        /* Features */
+        .feature-box {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            transition: all 0.3s;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        /* Gallery */
+        /* Styles pour la galerie améliorée */
+        .gallery-item {
+            margin-bottom: 30px;
+            overflow: hidden;
+            border-radius: 10px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            height: 250px;
+            /* Hauteur fixe */
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Recadre l'image pour remplir le conteneur */
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(42, 107, 63, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            border-radius: 10px;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-modal .modal-content {
+            border-radius: 15px;
+            overflow: hidden;
+            border: none;
+        }
+
+        .gallery-modal .modal-header {
+            border-bottom: none;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+        }
+
+        .gallery-modal .modal-body {
+            padding: 0;
+            position: relative;
+            background: #000;
+        }
+
+        .gallery-modal-img {
+            width: 100%;
+            height: 70vh;
+            object-fit: contain;
+            background: #000;
+            transition: transform 0.3s ease;
+            cursor: zoom-in;
+        }
+
+        .gallery-modal .btn-close {
+            filter: invert(1);
+            opacity: 0.8;
+        }
+
+        .gallery-modal .btn-close:hover {
+            opacity: 1;
+        }
+
+        .gallery-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .gallery-nav-btn:hover {
+            background: rgba(42, 107, 63, 0.9);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .gallery-nav-btn.prev {
+            left: 20px;
+        }
+
+        .gallery-nav-btn.next {
+            right: 20px;
+        }
+
+        .gallery-zoom-controls {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .gallery-zoom-btn {
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-zoom-btn:hover {
+            background: rgba(42, 107, 63, 0.9);
+            transform: scale(1.1);
+        }
+
+        .gallery-counter {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            z-index: 1000;
+        }
+
+        .zoomed {
+            transform: scale(1.5);
+            cursor: grab;
+        }
+
+        .zoomed:active {
+            cursor: grabbing;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-modal-img {
+                height: 50vh;
+            }
+
+            .gallery-nav-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+
+            .gallery-nav-btn.prev {
+                left: 10px;
+            }
+
+            .gallery-nav-btn.next {
+                right: 10px;
+            }
+
+            .gallery-zoom-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Testimonials */
+        .testimonial {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .testimonial-content {
+            position: relative;
+            padding: 20px;
+            margin-bottom: 20px;
+            background: var(--light-color);
+            border-radius: 5px;
+        }
+
+        .testimonial-content:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 30px;
+            border-width: 15px 15px 0;
+            border-style: solid;
+            border-color: var(--light-color) transparent;
+        }
+
+        .testimonial-author img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-control {
+            height: 50px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        textarea.form-control {
+            height: auto;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 60px 0 0;
+        }
+
+        .footer-logo img {
+            height: 70px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links h5 {
+            color: white;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-links h5:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent-color);
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Footer Logo */
+        /* Footer Logo - Modification pour l'adapter au fond sombre */
+        .footer-logo img {
+            height: 70px;
+            margin-bottom: 20px;
+            background-color: transparent !important;
+            mix-blend-mode: lighten;
+
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: var(--accent-color);
+            color: var(--dark-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                height: 60vh;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                height: 50vh;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .navbar-brand img {
+                height: 50px;
+            }
+        }
+    </style>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        /* Styles spécifiques pour la carte */
+        .carte-container {
+            position: relative;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            padding: 15px;
+            margin-bottom: 20px;
+            height: 500px;
+            overflow: hidden;
+            /* Empêche le débordement */
+        }
+
+        #map {
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            z-index: 1;
+        }
+
+        .legende {
+            position: absolute;
+            bottom: 25px;
+            left: 25px;
+            background: white;
+            padding: 6px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            max-width: 250px;
+            font-size: 0.95rem;
+            /* Optionnel : diminue la taille du texte */
+
+        }
+
+        .legende-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .legende-couleur {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+
+        .marker-pin {
+            display: block;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            padding: 0;
+            width: 36px;
+            height: 36px;
+            background-color: #1a5f7a;
+            color: white;
+            text-align: center;
+            line-height: 36px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            font-size: 14px;
+        }
+
+        .marker-pin.noyau {
+            background-color: #4a8c5e;
+        }
+
+        .marker-pin.dependance {
+            background-color: #75c9f0;
+        }
+
+        .custom-popup {
+            border-radius: 8px;
+            padding: 10px;
+            max-width: 250px;
+        }
+
+        .popup-title {
+            font-weight: bold;
+            color: #1a5f7a;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .popup-button {
+            background: linear-gradient(to right, #1a5f7a, #159895);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            width: 100%;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .popup-button:hover {
+            background: linear-gradient(to right, #159895, #1a5f7a);
+        }
+
+        /* Styles pour les détails du lac */
+        .lac-details {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            padding: 20px;
+            height: 500px;
+            overflow-y: auto;
+        }
+
+        .lac-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .detail-nom {
+            color: #1a5f7a;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        .lac-caracteristiques {
+            margin-top: 15px;
+        }
+
+        .lac-caracteristiques p {
+            margin-bottom: 8px;
+            display: flex;
+        }
+
+        .lac-caracteristiques strong {
+            min-width: 140px;
+            display: inline-block;
+            color: #1a5f7a;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+
+            .carte-container,
+            .lac-details {
+                height: 400px;
+            }
+
+            .lac-details {
+                margin-top: 20px;
+            }
+        }
+    </style>
+    <style>
+        /* Styles pour la carte de localisation */
+        .map-section {
+            padding: 60px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .map-section .section-title {
+            color: #2a6b3f;
+            font-size: 2.2rem;
+        }
+
+        .map-section .section-title:after {
+            background-color: #f8b400;
+            width: 100px;
+        }
+
+        #locationMap {
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+        }
+
+        .legend {
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        /* Responsive pour mobile */
+        @media (max-width: 768px) {
+            .map-section {
+                padding: 40px 0;
+            }
+
+            .carte-container {
+                height: 400px !important;
+            }
+
+            .map-section .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .carte-container {
+                height: 350px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light">
+                <a class="navbar-brand" href="#">
+                    <div class="d-flex align-items-center">
+                       <div><img src="img/logo.png" alt="Logo Lac du Technopole" class="logo-img"></div> 
+                        <div class="nav-brand-text">
+                            <div class="nav-main-title">LAC DU TECHNOPOLE</div>
+                            <div class="nav-subtitle">DAKAR</div>
+                        </div>
+                    </div>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="dep.html">Accueil</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="decouverte.html#herodec" id="navbarDropdown1"
+                                role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Découverte
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown1">
+                                <li><a class="dropdown-item" href="decouverte.html#presentation">Présentation</a></li>
+                                <li><a class="dropdown-item" href="decouverte.html#situation-geographique">Situation
+                                        géographique</a></li>
+                                <li><a class="dropdown-item" href="decouverte.html#historique">Historique</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown2" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Biodiversité
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown2">
+                                <li><a class="dropdown-item" href="faune.html">Faune</a></li>
+                                <li><a class="dropdown-item" href="flore.html">Flore</a></li>
+                                <li><a class="dropdown-item" href="especeprotege.html">Espèces protégées</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="actualite.html">Actualités</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="dep.html#contact">Contact</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="cartho.html">Cartothèque</a>
+                        </li>
+                        <li class="nav-item nav-search">
+                            <form class="d-flex">
+                                <div class="input-group search-box">
+                                    <input type="text" class="form-control" placeholder="Recherche...">
+                                    <button class="btn btn-search" type="submit">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Réserve Naturelle Urbaine de la Grande Niaye de Pikine</h1>
+                <p>Un joyau écologique au cœur de Dakar, refuge d'une biodiversité exceptionnelle</p>
+                <a href="activite.html" class="btn btn-primary btn-lg">Découvrir</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="presentation" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Présentation de la RNUGNPD</h2>
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <!-- Début du carrousel -->
+                    <div id="presentationCarousel" class="carousel slide" data-bs-ride="carousel"
+                        data-bs-interval="1800">
+                        <!-- Indicateurs -->
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#presentationCarousel" data-bs-slide-to="0"
+                                class="active"></button>
+                            <button type="button" data-bs-target="#presentationCarousel" data-bs-slide-to="1"></button>
+                            <button type="button" data-bs-target="#presentationCarousel" data-bs-slide-to="2"></button>
+                            <button type="button" data-bs-target="#presentationCarousel" data-bs-slide-to="3"></button>
+                            <button type="button" data-bs-target="#presentationCarousel" data-bs-slide-to="4"></button>
+                            <button type="button" data-bs-target="#presentationCarousel" data-bs-slide-to="5"></button>
+                            <button type="button" data-bs-target="#presentationCarousel" data-bs-slide-to="6"></button>
+                            <button type="button" data-bs-target="#presentationCarousel" data-bs-slide-to="7"></button>
+
+                        </div>
+
+                        <!-- Slides -->
+                        <div class="carousel-inner rounded shadow">
+                            <div class="carousel-item active">
+                                <img src="img/oo.jpg" alt="Vue aérienne du Lac du Technopole"
+                                    class="d-block w-100 img-fluid" style="max-height:350px; object-fit:cover;">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="img/a.jpg" alt="Faune aviaire du Lac du Technopole"
+                                    class="d-block w-100 img-fluid" style="max-height:350px; object-fit:cover;">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="img/autre.jpg" alt="Paysage du Lac du Technopole"
+                                    class="d-block w-100 img-fluid" style="max-height:350px; object-fit:cover;">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="img/vi.jpg" alt="Paysage du Lac du Technopole" class="d-block w-100 img-fluid"
+                                    style="max-height:350px; object-fit:cover;">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="img/po.jpg" alt="Paysage du Lac du Technopole" class="d-block w-100 img-fluid"
+                                    style="max-height:350px; object-fit:cover;">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="img/bat.jpg" alt="Paysage du Lac du Technopole"
+                                    class="d-block w-100 img-fluid" style="max-height:350px; object-fit:cover;">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="img/another.jpg" alt="Paysage du Lac du Technopole"
+                                    class="d-block w-100 img-fluid" style="max-height:350px; object-fit:cover;">
+                            </div>
+                        </div>
+
+                        <!-- Contrôles -->
+                        <button class="carousel-control-prev" type="button" data-bs-target="#presentationCarousel"
+                            data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                            <span class="visually-hidden">Précédent</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#presentationCarousel"
+                            data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                            <span class="visually-hidden">Suivant</span>
+                        </button>
+                    </div>
+                    <!-- Fin du carrousel -->
+                </div>
+                <div class="col-lg-4">
+                    <p class="lead">La Réserve Naturelle Urbaine de la Grande Niaye de Pikine et Dépendances est un
+                        espace protégé de 650 hectares classé en 2019.</p>
+                    <p>Cet écosystème unique en milieu urbain abrite 8 lacs interconnectés et sert d'habitat à 239
+                        espèces d'oiseaux, dont de nombreuses espèces migratrices. La réserve joue un rôle crucial dans
+                        la régulation des inondations et l'amélioration de la
+                        qualité de l'air à Dakar.</p>
+                    <a href="decouverte.html#presentation" class="btn btn-outline-primary">En savoir plus</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carte Interactive des Lacs -->
+    <section id="carte-lacs" class="section">
+        <div class="container">
+            <h2 class="section-title">Découvrez les Lacs de la Réserve</h2>
+            <p class="text-center mb-4">Cliquez sur chaque lac pour découvrir ses caractéristiques</p>
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="carte-container">
+                        <div id="map"></div>
+
+                        <div class="legende">
+                            <div class="legende-item">
+                                <div class="legende-couleur" style="background-color: #4a8c5e;"></div>
+                                <span>Lacs principaux (noyau central)</span>
+                            </div>
+                            <div class="legende-item">
+                                <div class="legende-couleur" style="background-color: #75c9f0;"></div>
+                                <span>Lacs de dépendance (Maristes)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="lac-details">
+                        <img id="lac-image" src="https://cdn.pixabay.com/photo/2015/04/23/21/59/lake-738483_1280.jpg"
+                            alt="Image du lac" class="lac-image">
+                        <h3 id="lac-nom" class="detail-nom">Sélectionnez un lac</h3>
+                        <p id="lac-description">Cliquez sur un lac de la carte pour découvrir ses caractéristiques.</p>
+                        <div class="lac-caracteristiques">
+                            <p><strong>Superficie:</strong> <span id="lac-superficie">-</span></p>
+                            <p><strong>Profondeur:</strong> <span id="lac-profondeur">-</span></p>
+                            <p><strong>Faune principale:</strong> <span id="lac-faune">-</span></p>
+                            <p><strong>Localisation:</strong> <span id="lac-localisation">-</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="text-center">À propos de la RNUGNPD</h3>
+                            <p>La Réserve Naturelle Urbaine de la Grande Niaye de Pikine et Dépendances (RNUGNPD) est
+                                classée en 2019. Elle s'étend sur 650 hectares et abrite 8 lacs interconnectés qui
+                                servent d'habitat à 239 espèces d'oiseaux, dont de nombreuses espèces migratrices.</p>
+                            <p>Les six lacs (Éthiopie, Orange, Tigo, Talibé, Khaira et le Grand Lac) sont concentrés
+                                dans le noyau central du site. Les deux autres lacs sont situés aux Maristes (Dépendance
+                                1 et Dépendance 2) et font partie intégrante de la réserve.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="visitereserve" class="section">
+        <div class="container">
+            <h2 class="section-title">Pourquoi visiter la réserve ?</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-binoculars"></i>
+                        </div>
+                        <h3>Observation ornithologique</h3>
+                        <p>Plus de 200 espèces d'oiseaux recensées dont de nombreux migrateurs entre l'Europe et
+                            l'Afrique.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3>Flore exceptionnelle</h3>
+                        <p>Découvrez des plantes aquatiques rares et des écosystèmes uniques en milieu urbain.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Éducation environnementale</h3>
+                        <p>Programmes pédagogiques pour scolaires et visiteurs sur les enjeux de conservation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Biodiversity Section -->
+    <section id="biodiversité" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Biodiversité du lac</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="card">
+                        <img src="img/oe.jpg" class="card-img-top" alt="Oiseaux du lac">
+                        <div class="card-body">
+                            <h5 class="card-title">Avifaune</h5>
+                            <p class="card-text">Le lac accueille des milliers d'oiseaux migrateurs chaque année, dont
+                                des espèces rares comme le Héron pourpré ou la Spatule blanche.</p>
+                            <a href="faune.html#oiseaux-tab" class="btn btn-primary">Voir les espèces</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card">
+                        <img src="img/poisson.jpg" class="card-img-top" alt="Poissons du lac">
+                        <div class="card-body">
+                            <h5 class="card-title">Faune aquatique</h5>
+                            <p class="card-text">Le lac abrite plusieurs espèces de poissons et d'amphibiens adaptés à
+                                cet écosystème particulier.</p>
+                            <a href="faune.html#poissons-tab" class="btn btn-primary">En savoir plus</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card">
+                        <img src="img/plante.webp" class="card-img-top" alt="Plantes du lac">
+                        <div class="card-body">
+                            <h5 class="card-title">Flore aquatique</h5>
+                            <p class="card-text">Des plantes rares comme les nénuphars et les roseaux créent un
+                                écosystème unique en milieu urbain.</p>
+                            <a href="flore.html" class="btn btn-primary">Découvrir</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <!-- Gallery Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Galerie photos</h2>
+            <div class="row">
+                <div class="col-lg-3 col-md-4 col-6">
+                    <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-index="0">
+                        <img src="img/lace.jpg" alt="Paysage du lac" class="img-fluid">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus text-white"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6">
+                    <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-index="1">
+                        <img src="img/migr.jpg" alt="Oiseaux migrateurs" class="img-fluid">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus text-white"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6">
+                    <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-index="2">
+                        <img src="img/plaq.jpg" alt="Plantes aquatiques" class="img-fluid">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus text-white"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6">
+                    <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-index="3">
+                        <img src="img/visi.jpg" alt="Visiteurs au lac" class="img-fluid">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus text-white"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6">
+                    <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-index="4">
+                        <img src="img/coucher.jpg" alt="Coucher de soleil" class="img-fluid">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus text-white"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6">
+                    <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-index="5">
+                        <img src="img/peda.jpg" alt="Activités pédagogiques" class="img-fluid">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus text-white"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6">
+                    <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-index="6">
+                        <img src="img/oiseaux.jpg" alt="Faune du lac" class="img-fluid">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus text-white"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6">
+                    <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-index="7">
+                        <img src="img/paysage.jpg" alt="Paysage urbain" class="img-fluid">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus text-white"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="galeri.html"class="btn btn-primary">Voir toute la galerie</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Gallery -->
+    <div class="modal fade gallery-modal" id="galleryModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="galleryModalLabel">Galerie Photos</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Navigation buttons -->
+                    <button class="gallery-nav-btn prev" onclick="changeImage(-1)">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="gallery-nav-btn next" onclick="changeImage(1)">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+
+                    <!-- Image container -->
+                    <img id="galleryModalImg" src="" alt="" class="gallery-modal-img">
+
+                    <!-- Zoom controls -->
+                    <div class="gallery-zoom-controls">
+                        <button class="gallery-zoom-btn" onclick="zoomImage(1.2)">
+                            <i class="fas fa-search-plus"></i>
+                        </button>
+                        <button class="gallery-zoom-btn" onclick="zoomImage(1)">
+                            <i class="fas fa-search-minus"></i>
+                        </button>
+                        <button class="gallery-zoom-btn" onclick="resetZoom()">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+
+                    <!-- Image counter -->
+                    <div class="gallery-counter">
+                        <span id="currentImage">1</span> / <span id="totalImages">8</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <!-- Actualite section -->
+    <section id="actualites" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Actualités</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="card mb-4">
+                        <div class="row g-0">
+                            <div class="col-md-6">
+                                <img src="img/nettoyage.jpg" class="img-fluid rounded-start h-100"
+                                    alt="Nettoyage du lac">
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card-body">
+                                    <h5 class="card-title">Opération de nettoyage participatif</h5>
+                                    <p class="card-text"><small class="text-muted">15 juin 2025</small></p>
+                                    <p class="card-text">La prochaine opération de nettoyage du lac aura lieu le 25 juin
+                                        avec la participation des écoles locales.</p>
+                                    <a href="#" class="btn btn-sm btn-primary">Lire la suite</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card mb-4">
+                        <div class="row g-0">
+                            <div class="col-md-6">
+                                <img src="img/atelier.jpg" class="img-fluid rounded-start h-100"
+                                    alt="Atelier pédagogique">
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card-body">
+                                    <h5 class="card-title">Ateliers pédagogiques pour enfants</h5>
+                                    <p class="card-text"><small class="text-muted">5 juin 2025</small></p>
+                                    <p class="card-text">Nouveaux ateliers nature proposés pendant les vacances
+                                        scolaires pour les 6-12 ans.</p>
+                                    <a href="#" class="btn btn-sm btn-primary">Lire la suite</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card mb-4">
+                        <div class="row g-0">
+                            <div class="col-md-6">
+                                <img src="img/exposition.jpg" class="img-fluid rounded-start h-100"
+                                    alt="Exposition photo">
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card-body">
+                                    <h5 class="card-title">Exposition "Oiseaux du Technopole"</h5>
+                                    <p class="card-text"><small class="text-muted">22 mai 2025</small></p>
+                                    <p class="card-text">Découvrez les clichés exceptionnels du photographe Mamadou
+                                        Diallo jusqu'au 15 juillet.</p>
+                                    <a href="#" class="btn btn-sm btn-primary">Lire la suite</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card mb-4">
+                        <div class="row g-0">
+                            <div class="col-md-6">
+                                <img src="img/conf.jpg" class="img-fluid rounded-start h-100" alt="Conférence">
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card-body">
+                                    <h5 class="card-title">Conférence sur les zones humides</h5>
+                                    <p class="card-text"><small class="text-muted">10 mai 2025</small></p>
+                                    <p class="card-text">Le Professeur Sarr présentera ses recherches sur les
+                                        écosystèmes lacustres urbains le 30 juin.</p>
+                                    <a href="#" class="btn btn-sm btn-primary">Lire la suite</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center">
+                <a href="actualite.html" class="btn btn-primary">Toutes les actualités</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Ils parlent de nous</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="testimonial">
+                        <div class="testimonial-content">
+                            <p>"Un havre de paix en plein Dakar où l'on peut observer une incroyable diversité
+                                d'oiseaux. À ne pas manquer pour les amoureux de nature."</p>
+                        </div>
+                        <div class="testimonial-author d-flex align-items-center">
+                            <img src="img/testimonial1.jpg" alt="Aïda Diop">
+                            <div>
+                                <h6>Aïda Diop</h6>
+                                <p class="text-muted">Ornithologue</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial">
+                        <div class="testimonial-content">
+                            <p>"La réserve du Lac du Technopole est un exemple remarquable de conservation de la
+                                biodiversité en milieu urbain. Un modèle pour l'Afrique."</p>
+                        </div>
+                        <div class="testimonial-author d-flex align-items-center">
+                            <img src="img/testimonial2.jpg" alt="Jean Dupont">
+                            <div>
+                                <h6>Jean Dupont</h6>
+                                <p class="text-muted">Expert UNESCO</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial">
+                        <div class="testimonial-content">
+                            <p>"Mes élèves adorent nos sorties éducatives au lac. C'est un formidable outil pédagogique
+                                pour enseigner l'écologie."</p>
+                        </div>
+                        <div class="testimonial-author d-flex align-items-center">
+                            <img src="img/testimonial3.jpg" alt="Fatou Ndiaye">
+                            <div>
+                                <h6>Fatou Ndiaye</h6>
+                                <p class="text-muted">Enseignante</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-logo">
+                        <img src="img/logo.png" alt="Logo Lac du Technopole">
+                    </div>
+                    La Réserve Naturelle Urbaine de la Grande Niaye de Pikine et Dépendances est un site protégé de 650
+                    hectares abritant une biodiversité exceptionnelle en plein cœur de Dakar.
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <div class="footer-links">
+                        <h5>Découverte</h5>
+                        <ul>
+                            <li><a href="#">Présentation</a></li>
+                            <li><a href="#">Géographie</a></li>
+                            <li><a href="#">Historique</a></li>
+                            <li><a href="#">Gestion</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <div class="footer-links">
+                        <h5>Biodiversité</h5>
+                        <ul>
+                            <li><a href="#">Oiseaux</a></li>
+                            <li><a href="#">Plantes</a></li>
+                            <li><a href="#">Espèces protégées</a></li>
+                            <li><a href="#">Écosystèmes</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <div class="footer-links">
+                        <h5>Visiteurs</h5>
+                        <ul>
+                            <li><a href="#">Horaires</a></li>
+                            <li><a href="#">Tarifs</a></li>
+                            <li><a href="#">Accès</a></li>
+                            <li><a href="#">Règlement</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 mb-4">
+                    <div class="footer-links">
+                        <h5>Ressources</h5>
+                        <ul>
+                            <li><a href="#">Actualités</a></li>
+                            <li><a href="#">Médias</a></li>
+                            <li><a href="#">Documents</a></li>
+                            <li><a href="#">Liens utiles</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright text-center">
+                <p class="mb-0">&copy; 2025 Réserve Naturelle du Lac du Technopole - Tous droits réservés | <a
+                        href="#">Mentions légales</a> | <a href="#">Politique de confidentialité</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script>
+        // Active navbar link on scroll
+        document.addEventListener('DOMContentLoaded', function () {
+            const lacs = document.querySelectorAll('.lac');
+            const lacImage = document.getElementById('lac-image');
+            const lacNom = document.getElementById('lac-nom');
+            const lacDescription = document.getElementById('lac-description');
+            const lacSuperficie = document.getElementById('lac-superficie');
+            const lacProfondeur = document.getElementById('lac-profondeur');
+            const lacFaune = document.getElementById('lac-faune');
+            const lacLocalisation = document.getElementById('lac-localisation');
+
+            // Données pour chaque lac basées sur votre présentation
+            const lacsData = {
+                1: {
+                    nom: "Lac Éthiopie",
+                    image: "https://www.lacsaintpardoux.com/sites/default/files/styles/bandeau_principal/public/2020-06/1-lac-de-saint-pardoux_0.jpg?itok=_-3Qq1pF",
+                    description: "Le Lac Éthiopie est l'un des six lacs du noyau central de la réserve. Il contribue à l'écosystème unique de la zone humide urbaine.",
+                    superficie: "2,5 hectares (estimation)",
+                    profondeur: "3,2 mètres (moyenne)",
+                    faune: "Oiseaux migrateurs, poissons tilapias",
+                    localisation: "Noyau central de la réserve"
+                },
+                2: {
+                    nom: "Lac Orange",
+                    image: "https://www.lacsaintpardoux.com/sites/default/files/styles/bandeau_principal/public/2020-06/2-lac-de-saint-pardoux.jpg?itok=9rVx6pK1",
+                    description: "Le Lac Orange fait partie du noyau central des six lacs de la réserve. Il participe à la régulation des inondations dans la zone urbaine.",
+                    superficie: "1,8 hectares (estimation)",
+                    profondeur: "2,8 mètres (moyenne)",
+                    faune: "Canards, hérons, grenouilles",
+                    localisation: "Noyau central de la réserve"
+                },
+                3: {
+                    nom: "Lac Tigo",
+                    image: "https://www.lacsaintpardoux.com/sites/default/files/styles/bandeau_principal/public/2020-06/3-lac-de-saint-pardoux.jpg?itok=4s2-3J3J",
+                    description: "Le Lac Tigo est situé dans le noyau central de la réserve. Il abrite une biodiversité riche et variée caractéristique des zones humides urbaines.",
+                    superficie: "1,5 hectares (estimation)",
+                    profondeur: "2,5 mètres (moyenne)",
+                    faune: "Libellules, tortues, poissons-chats",
+                    localisation: "Noyau central de la réserve"
+                },
+                4: {
+                    nom: "Lac Talibé",
+                    image: "https://www.lacsaintpardoux.com/sites/default/files/styles/bandeau_principal/public/2020-06/4-lac-de-saint-pardoux.jpg?itok=Yq3_5f1q",
+                    description: "Le Lac Talibé fait partie des six lacs principaux de la réserve. Il joue un rôle crucial dans l'écosystème local et la régulation hydrique.",
+                    superficie: "2,2 hectares (estimation)",
+                    profondeur: "3,0 mètres (moyenne)",
+                    faune: "Carpes, sardines, oiseaux aquatiques",
+                    localisation: "Noyau central de la réserve"
+                },
+                5: {
+                    nom: "Lac Khaira",
+                    image: "https://www.lacsaintpardoux.com/sites/default/files/styles/bandeau_principal/public/2020-06/5-lac-de-saint-pardoux.jpg?itok=G3-3_3J3",
+                    description: "Le Lac Khaira est l'un des six lacs du noyau central. Il contribue à la richesse écologique de la réserve et à la biodiversité urbaine.",
+                    superficie: "1,7 hectares (estimation)",
+                    profondeur: "2,7 mètres (moyenne)",
+                    faune: "Poules d'eau, canards, poissons",
+                    localisation: "Noyau central de la réserve"
+                },
+                6: {
+                    nom: "Grand Lac",
+                    image: "https://www.lacsaintpardoux.com/sites/default/files/styles/bandeau_principal/public/2020-06/6-lac-de-saint-pardoux.jpg?itok=7s2-3J3J",
+                    description: "Le Grand Lac est le plus important des six lacs du noyau central. C'est un site clé pour la biodiversité et l'équilibre écologique de la réserve.",
+                    superficie: "4,2 hectares (estimation)",
+                    profondeur: "4,5 mètres (moyenne)",
+                    faune: "Diversité d'oiseaux migrateurs, poissons, amphibiens",
+                    localisation: "Noyau central de la réserve"
+                },
+                7: {
+                    nom: "Lac Dépendance 1",
+                    image: "https://www.lacsaintpardoux.com/sites/default/files/styles/bandeau_principal/public/2020-06/7-lac-de-saint-pardoux.jpg?itok=8rVx6pK1",
+                    description: "Le Lac Dépendance 1 est situé au niveau des Maristes. Il fait partie intégrante de la réserve et de ses dépendances, connecté au système hydrologique.",
+                    superficie: "1,9 hectares (estimation)",
+                    profondeur: "2,9 mètres (moyenne)",
+                    faune: "Oiseaux, espèces aquatiques, insectes",
+                    localisation: "Zone des Maristes (dépendance)"
+                },
+                8: {
+                    nom: "Lac Dépendance 2",
+                    image: "https://www.lacsaintpardoux.com/sites/default/files/styles/bandeau_principal/public/2020-06/8-lac-de-saint-pardoux.jpg?itok=9rVx6pK1",
+                    description: "Le Lac Dépendance 2 est le second lac situé aux Maristes. Il complète le système lacustre de la réserve et enrichit sa biodiversité.",
+                    superficie: "1,6 hectares (estimation)",
+                    profondeur: "2,6 mètres (moyenne)",
+                    faune: "Espèces caractéristiques des zones humides urbaines",
+                    localisation: "Zone des Maristes (dépendance)"
+                }
+            };
+
+            lacs.forEach(lac => {
+                lac.addEventListener('click', function () {
+                    const lacId = this.getAttribute('data-lac');
+                    const lacData = lacsData[lacId];
+
+                    // Mettre à jour l'image et les informations
+                    lacImage.src = lacData.image;
+                    lacImage.alt = lacData.nom;
+                    lacNom.textContent = lacData.nom;
+                    lacDescription.textContent = lacData.description;
+                    lacSuperficie.textContent = lacData.superficie;
+                    lacProfondeur.textContent = lacData.profondeur;
+                    lacFaune.textContent = lacData.faune;
+                    lacLocalisation.textContent = lacData.localisation;
+
+                    // Ajouter une classe active
+                    lacs.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Sélectionner le premier lac par défaut
+            if (lacs.length > 0) {
+                lacs[0].click();
+            }
+        });
+
+        window.addEventListener('scroll', function () {
+            let current = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+
+                if (pageYOffset >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        // Animation de la recherche
+        document.querySelector('.search-box input').addEventListener('focus', function () {
+            this.parentElement.style.width = '220px';
+        });
+
+        document.querySelector('.search-box input').addEventListener('blur', function () {
+            if (!this.value) {
+                this.parentElement.style.width = '180px';
+            }
+        });
+
+
+        // Smooth scrolling for anchor links
+        // ...existing code...
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                // Empêche seulement si le lien est interne (pas de .html avant le #)
+                if (this.getAttribute('href').charAt(0) === '#') {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+        // ====== FONCTIONS EMAIL QUI FONCTIONNENT ======
+
+        function openGmail() {
+            const email = 'beyemya12@gmail.com';
+            const subject = 'Contact Lac du Technopole';
+            const body = 'Bonjour,\n\nJe vous contacte depuis votre site web.\n\nCordialement,';
+
+            // Ouvrir Gmail Web directement - Ça fonctionne à 100%
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.open(gmailUrl, '_blank');
+
+            // Fallback après 2 secondes
+            setTimeout(() => {
+                if (confirm("Gmail ne s'ouvre pas ? Cliquez OK pour copier notre adresse email.")) {
+                    copyToClipboard(email);
+                }
+            }, 2000);
+        }
+
+        function openOutlook() {
+            const email = 'beyemya12@gmail.com';
+            const subject = 'Contact Lac du Technopole';
+            const body = 'Bonjour,\n\nJe vous contacte depuis votre site web.\n\nCordialement,';
+
+            // Ouvrir Outlook Web
+            const outlookUrl = `https://outlook.live.com/mail/0/deeplink/compose?to=${email}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.open(outlookUrl, '_blank');
+        }
+
+        function openYahooMail() {
+            const email = 'beyemya12@gmail.com';
+            const subject = 'Contact Lac du Technopole';
+            const body = 'Bonjour,\n\nJe vous contacte depuis votre site web.\n\nCordialement,';
+
+            // Ouvrir Yahoo Mail
+            const yahooUrl = `https://compose.mail.yahoo.com/?to=${email}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.open(yahooUrl, '_blank');
+        }
+
+        function copyToClipboard(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                alert(`✅ Copié : ${text}`);
+            } catch (err) {
+                alert(`📋 Copiez manuellement : ${text}`);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        // Ajouter aussi un bouton de copie à côté de l'email
+        document.addEventListener('DOMContentLoaded', function () {
+            setTimeout(() => {
+                const emailAlert = document.querySelector('.alert-primary strong');
+                if (emailAlert) {
+                    const copyBtn = document.createElement('button');
+                    copyBtn.className = 'btn btn-sm btn-outline-light ms-2';
+                    copyBtn.innerHTML = '<i class="fas fa-copy"></i>';
+                    copyBtn.onclick = () => copyToClipboard('beyemya12@gmail.com');
+                    emailAlert.parentNode.appendChild(copyBtn);
+                }
+            }, 1000);
+        });
+
+
+
+
+
+    </script>
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Initialiser la carte avec OpenStreetMap
+            var map = L.map('map', {
+                zoomControl: false, // Nous allons repositionner le contrôle de zoom
+                scrollWheelZoom: false // Désactive le zoom avec la molette par défaut
+            }).setView([14.75, -17.4], 13);
+
+            // Ajouter la couche OpenStreetMap
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
+
+            // Repositionner le contrôle de zoom
+            L.control.zoom({
+                position: 'topright'
+            }).addTo(map);
+
+            // Activer le zoom à la molette seulement quand on maintient la touche Ctrl
+            map.on('focus', function () {
+                map.scrollWheelZoom.enable();
+            });
+            map.on('blur', function () {
+                map.scrollWheelZoom.disable();
+            });
+
+            // Données des lacs avec des coordonnées plus précises
+            const lacs = [
+                {
+                    id: 1,
+                    nom: "Lac Éthiopie",
+                    type: "noyau",
+                    coordonnees: [14.754, -17.417],
+                    description: "Le Lac Éthiopie est l'un des plus importants lacs de la réserve, servant d'habitat à de nombreuses espèces d'oiseaux migrateurs.",
+                    superficie: "45 hectares",
+                    profondeur: "4.5 mètres",
+                    faune: "Canards, hérons, poissons tilapias",
+                    localisation: "Noyau central",
+                    image: "img/lac_ethiopie.jpg"
+                },
+                {
+                    id: 2,
+                    nom: "Lac Orange",
+                    type: "noyau",
+                    coordonnees: [14.752, -17.415],
+                    description: "Le Lac Orange doit son nom à la couleur de ses eaux à certaines périodes de l'année, due à la présence d'algues spécifiques.",
+                    superficie: "32 hectares",
+                    profondeur: "3.2 mètres",
+                    faune: "Cormorans, tortues d'eau, poissons-chats",
+                    localisation: "Noyau central",
+                    image: "img/lac_orange.jpg"
+                },
+                {
+                    id: 3,
+                    nom: "Lac Tigo",
+                    type: "noyau",
+                    coordonnees: [14.756, -17.408],
+                    description: "Le Lac Tigo est réputé pour sa riche biodiversité et son rôle crucial dans l'écosystème local.",
+                    superficie: "28 hectares",
+                    profondeur: "3.8 mètres",
+                    faune: "Aigrettes, martins-pêcheurs, silures",
+                    localisation: "Noyau central",
+                    image: "img/lac_tigo.jpg"
+                },
+                {
+                    id: 4,
+                    nom: "Lac Talibé",
+                    type: "noyau",
+                    coordonnees: [14.753, -17.407],
+                    description: "Le Lac Talibé est un site de nidification important pour plusieurs espèces d'oiseaux menacées.",
+                    superficie: "38 hectares",
+                    profondeur: "4.1 mètres",
+                    faune: "Pélicans, sternes, carpes",
+                    localisation: "Noyau central",
+                    image: "img/lac_talibe.jpg"
+                },
+                {
+                    id: 5,
+                    nom: "Lac Khaira",
+                    type: "noyau",
+                    coordonnees: [14.760, -17.411],
+                    description: "Le Lac Khaira est connu pour ses eaux claires et sa végétation aquatique abondante.",
+                    superficie: "25 hectares",
+                    profondeur: "2.9 mètres",
+                    faune: "Grèbes, foulques, brèmes",
+                    localisation: "Noyau central",
+                    image: "img/Lac_kahira.jpg"
+                },
+                {
+                    id: 6,
+                    nom: "Grand Lac",
+                    type: "noyau",
+                    coordonnees: [14.761932282500409, -17.405129470825194],
+                    description: "Comme son nom l'indique, le Grand Lac est le plus vaste de la réserve et le cœur de l'écosystème aquatique.",
+                    superficie: "85 hectares",
+                    profondeur: "5.7 mètres",
+                    faune: "Plus de 50 espèces d'oiseaux, lamantins, poissons divers",
+                    localisation: "Noyau central",
+                    image: "img/Grand_lac.jpg"
+                },
+                {
+                    id: 7,
+                    nom: "Dépendance 1",
+                    type: "dependance",
+                    coordonnees: [14.736, -17.430],
+                    description: "Le Lac Dépendance 1 fait partie des zones humides annexes de la réserve, située aux Maristes.",
+                    superficie: "18 hectares",
+                    profondeur: "2.5 mètres",
+                    faune: "Canards siffleurs, jacanas, tilapias",
+                    localisation: "Maristes",
+                    image: "img/lacdep1.jpg"
+                },
+                {
+                    id: 8,
+                    nom: "Dépendance 2",
+                    type: "dependance",
+                    coordonnees: [14.741, -17.432],
+                    description: "Le Lac Dépendance 2 complète le réseau hydrologique de la réserve et sert de zone tampon importante.",
+                    superficie: "15 hectares",
+                    profondeur: "2.1 mètres",
+                    faune: "Hérons garde-bœufs, grenouilles, poissons-chats",
+                    localisation: "Maristes",
+                    image: "img/lacdep2.jpg"
+                }
+            ];
+
+            // Ajouter les marqueurs pour chaque lac
+            lacs.forEach(lac => {
+                // Créer un marqueur personnalisé
+                var customIcon = L.divIcon({
+                    className: 'custom-marker',
+                    html: `<div class="marker-pin ${lac.type}">${lac.id}</div>`,
+                    iconSize: [36, 36],
+                    iconAnchor: [18, 36],
+                    popupAnchor: [0, -36]
+                });
+
+                // Ajouter le marqueur à la carte
+                var marker = L.marker(lac.coordonnees, { icon: customIcon }).addTo(map);
+
+                // Configurer le popup
+                marker.bindPopup(`
+                    <div class="custom-popup">
+                        <div class="popup-title">${lac.nom}</div>
+                        <div>${lac.description.substring(0, 100)}...</div>
+                        <button class="popup-button" data-lac-id="${lac.id}">Voir les détails</button>
+                    </div>
+                `);
+
+                // Gérer le clic sur le marqueur
+                marker.on('click', function () {
+                    updateLacDetails(lac);
+                });
+
+                // Gérer le clic sur le bouton dans le popup
+                marker.on('popupopen', function () {
+                    document.querySelector('.popup-button').addEventListener('click', function () {
+                        var lacId = parseInt(this.getAttribute('data-lac-id'));
+                        var lac = lacs.find(l => l.id === lacId);
+                        updateLacDetails(lac);
+                    });
+                });
+            });
+
+            // Fonction pour mettre à jour les détails du lac
+            function updateLacDetails(lac) {
+                document.getElementById('lac-image').src = lac.image;
+                document.getElementById('lac-image').alt = `Image du ${lac.nom}`;
+                document.getElementById('lac-nom').textContent = lac.nom;
+                document.getElementById('lac-description').textContent = lac.description;
+                document.getElementById('lac-superficie').textContent = lac.superficie;
+                document.getElementById('lac-profondeur').textContent = lac.profondeur;
+                document.getElementById('lac-faune').textContent = lac.faune;
+                document.getElementById('lac-localisation').textContent = lac.localisation;
+            }
+
+            // Ajuster la vue de la carte pour montrer tous les marqueurs
+            var group = new L.featureGroup(lacs.map(lac => L.marker(lac.coordonnees)));
+            map.fitBounds(group.getBounds().pad(0.1));
+
+            // Redimensionner la carte après son initialisation pour s'assurer qu'elle s'affiche correctement
+            setTimeout(function () {
+                map.invalidateSize();
+                updateLacDetails(lacs[0]); // Ajoute cette ligne pour afficher Lac Éthiopie par défaut
+            }, 100);
+        });
+    </script>
+    <script>
+        // ====== CARTE DE LOCALISATION POUR LE CONTACT ======
+        document.addEventListener('DOMContentLoaded', function () {
+            // Initialiser la carte de localisation
+            var locationMap = L.map('locationMap', {
+                zoomControl: true,
+                scrollWheelZoom: true,
+                doubleClickZoom: true,
+                boxZoom: true,
+                zoomSnap: 0.5,
+                zoomDelta: 1
+            }).setView([14.7390, -17.4560], 16); // Zoom plus rapproché
+
+            // Couche OpenStreetMap
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+                maxZoom: 19,
+                minZoom: 10
+            }).addTo(locationMap);
+
+            // Marqueur personnalisé pour le Lac du Technopole
+            var customIcon = L.divIcon({
+                className: 'custom-location-marker',
+                html: '<div style="background-color: #2a6b3f; color: white; padding: 10px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 10px rgba(0,0,0,0.3);"><i class="fas fa-tree" style="font-size: 20px;"></i></div>',
+                iconSize: [40, 40],
+                iconAnchor: [20, 40],
+                popupAnchor: [0, -40]
+            });
+
+            // Ajouter le marqueur principal
+            var marker = L.marker([14.761932282500409, -17.405129470825194], { icon: customIcon }).addTo(locationMap);
+
+            // Popup d'information
+            marker.bindPopup(`
+            <div style="min-width: 250px;">
+                <h5 style="color: #2a6b3f; margin-bottom: 10px;">🌊 Lac du Technopole</h5>
+                <p style="margin: 5px 0;"><strong>Réserve Naturelle Urbaine</strong></p>
+                <p style="margin: 5px 0; font-size: 14px;">Grande Niaye de Pikine et Dépendances</p>
+                <hr style="margin: 10px 0;">
+                <p style="margin: 5px 0; font-size: 13px;">
+                    <i class="fas fa-map-marker-alt text-danger"></i> 
+                    <strong>Adresse :</strong> Rue du Technopole, Dakar
+                </p>
+                <p style="margin: 5px 0; font-size: 13px;">
+                    <i class="fas fa-clock text-primary"></i> 
+                    <strong>Horaires :</strong> 8h - 18h tous les jours
+                </p>
+                <p style="margin: 5px 0; font-size: 13px;">
+                    <i class="fas fa-ticket-alt text-success"></i> 
+                    <strong>Entrée :</strong> Gratuite
+                </p>
+            </div>
+        `).openPopup();
+            // Initialisation de la carte avec un zoom plus éloigné
+            var locationMap = L.map('locationMap').setView([14.761932282500409, -17.405129470825194], 10); // Zoom level 13 au lieu de 15-16
+
+            // Zone approximative du lac
+            var lakeArea = L.circle([14.761932282500409, -17.405129470825194], {
+                color: '#2a6b3f',
+                fillColor: '#2a6b3f',
+                fillOpacity: 0.2,
+                radius: 2500
+            }).addTo(locationMap);
+
+            // Légende de la carte
+            var legend = L.control({ position: 'bottomright' });
+            legend.onAdd = function (map) {
+                var div = L.DomUtil.create('div', 'legend');
+                div.innerHTML = `
+                <div style="background: white; padding: 10px; border-radius: 5px; box-shadow: 0 2px 10px rgba(0,0,0,0.2); font-size: 12px;">
+                    <div style="margin-bottom: 5px;"><strong>Légende :</strong></div>
+                    <div style="display: flex; align-items: center; margin-bottom: 3px;">
+                        <div style="width: 15px; height: 15px; background-color: #2a6b3f; border-radius: 50%; margin-right: 5px;"></div>
+                        <span>Lac du Technopole</span>
+                    </div>
+                    <div style="display: flex; align-items: center;">
+                        <div style="width: 15px; height: 15px; background-color: #2a6b3f; opacity: 0.2; border: 2px solid #2a6b3f; border-radius: 50%; margin-right: 5px;"></div>
+                        <span>Zone de la réserve</span>
+                    </div>
+                </div>
+            `;
+                return div;
+            };
+            legend.addTo(locationMap);
+
+            // Redimensionner la carte après chargement
+            setTimeout(function () {
+                locationMap.invalidateSize();
+            }, 100);
+        });
+    </script>
+    <script>
+        // Données des images de la galerie
+        const galleryImages = [
+            { src: 'img/lace.jpg', alt: 'Paysage du lac' },
+            { src: 'img/migr.jpg', alt: 'Oiseaux migrateurs' },
+            { src: 'img/plaq.jpg', alt: 'Plantes aquatiques' },
+            { src: 'img/visi.jpg', alt: 'Visiteurs au lac' },
+            { src: 'img/coucher.jpg', alt: 'Coucher de soleil' },
+            { src: 'img/peda.jpg', alt: 'Activités pédagogiques' },
+            { src: 'img/oiseaux.jpg', alt: 'Faune du lac' },
+            { src: 'img/paysage.jpg', alt: 'Paysage urbain' }
+        ];
+
+        let currentImageIndex = 0;
+        let isZoomed = false;
+
+        // Initialiser la galerie
+        document.addEventListener('DOMContentLoaded', function () {
+            // Mettre à jour le compteur total
+            document.getElementById('totalImages').textContent = galleryImages.length;
+
+            // Gérer l'ouverture de la modal
+            const galleryModal = document.getElementById('galleryModal');
+            galleryModal.addEventListener('show.bs.modal', function (event) {
+                const clickedElement = event.relatedTarget;
+                currentImageIndex = parseInt(clickedElement.getAttribute('data-index'));
+                updateModalImage();
+            });
+
+            // Navigation au clavier
+            document.addEventListener('keydown', function (event) {
+                if (galleryModal.classList.contains('show')) {
+                    if (event.key === 'ArrowLeft') {
+                        changeImage(-1);
+                    } else if (event.key === 'ArrowRight') {
+                        changeImage(1);
+                    } else if (event.key === 'Escape') {
+                        const modal = bootstrap.Modal.getInstance(galleryModal);
+                        modal.hide();
+                    }
+                }
+            });
+
+            // Zoom/dézoom au clic sur l'image
+            const modalImg = document.getElementById('galleryModalImg');
+            modalImg.addEventListener('click', function () {
+                if (isZoomed) {
+                    resetZoom();
+                } else {
+                    zoomImage(1.5);
+                }
+            });
+        });
+
+        // Changer d'image
+        function changeImage(direction) {
+            currentImageIndex += direction;
+
+            // Boucler les images
+            if (currentImageIndex >= galleryImages.length) {
+                currentImageIndex = 0;
+            } else if (currentImageIndex < 0) {
+                currentImageIndex = galleryImages.length - 1;
+            }
+
+            updateModalImage();
+            resetZoom(); // Réinitialiser le zoom à chaque changement d'image
+        }
+
+        // Mettre à jour l'image dans la modal
+        function updateModalImage() {
+            const image = galleryImages[currentImageIndex];
+            const modalImg = document.getElementById('galleryModalImg');
+            const currentImageSpan = document.getElementById('currentImage');
+
+            modalImg.src = image.src;
+            modalImg.alt = image.alt;
+            currentImageSpan.textContent = currentImageIndex + 1;
+
+            // Mettre à jour le titre de la modal
+            document.getElementById('galleryModalLabel').textContent = image.alt;
+        }
+
+        // Zoomer l'image
+        function zoomImage(scale) {
+            const modalImg = document.getElementById('galleryModalImg');
+            modalImg.style.transform = `scale(${scale})`;
+            modalImg.style.cursor = scale > 1 ? 'grab' : 'zoom-in';
+            isZoomed = scale > 1;
+        }
+
+        // Réinitialiser le zoom
+        function resetZoom() {
+            const modalImg = document.getElementById('galleryModalImg');
+            modalImg.style.transform = 'scale(1)';
+            modalImg.style.cursor = 'zoom-in';
+            isZoomed = false;
+        }
+    </script>
+</body>
+
+</html>

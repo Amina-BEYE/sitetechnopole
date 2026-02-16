@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Réserve Naturelle du Lac du Technopole - Dakar</title>
+    <meta name="description"
+        content="Contactez la réserve naturelle du Lac du Technopole à Dakar. Formulaire de contact, informations pratiques et localisation.">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Open+Sans:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* Styles existants conservés */
+        :root {
+            --primary-color: #2a6b3f;
+            --secondary-color: #4a8c5e;
+            --accent-color: #f8b400;
+            --light-color: #f5f9f6;
+            --dark-color: #1a2e22;
+            --text-color: #333;
+            --text-light: #777;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            margin-left: -65px;
+        }
+
+        .navbar-brand img {
+            height: 100px;
+            width: 100px;
+        }
+
+        .navbar {
+            padding: 3px 0;
+        }
+
+        .nav-link {
+            color: var(--dark-color);
+            font-weight: 700;
+            margin: 0 10px;
+            position: relative;
+            padding-left: 6px;
+            margin-right: 4px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-color);
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover:after,
+        .nav-link.active:after {
+            width: 100%;
+        }
+
+        /* Style pour le logo */
+        .logo-img {
+            height: 80px;
+            width: auto;
+        }
+
+        .nav-main-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #2a6b3f;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            position: relative;
+            display: inline-block;
+            line-height: 1.1;
+        }
+
+        .nav-main-title:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 100%;
+            height: 2px;
+            background-color: #f8b400;
+            transform: scaleX(0.8);
+            transform-origin: left center;
+            transition: transform 0.3s ease;
+        }
+
+        /* Barre de recherche navbar */
+        .nav-search {
+            margin-left: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box {
+            width: 180px;
+            transition: width 0.3s;
+        }
+
+        .search-box:focus-within {
+            width: 220px;
+        }
+
+        .search-box .form-control {
+            border-radius: 20px 0 0 20px;
+            border-right: none;
+            height: 36px;
+            font-size: 0.9rem;
+        }
+
+        .search-box .btn-search {
+            border-radius: 0 20px 20px 0;
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            padding: 0 12px;
+            height: 36px;
+        }
+
+        /* Version mobile */
+        @media (max-width: 992px) {
+            .nav-search {
+                margin: 10px 0 0 0;
+                width: 100%;
+            }
+
+            .search-box {
+                width: 100% !important;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            background:
+                /* Dégradé principal ciel/eau/terre */
+                linear-gradient(160deg,
+                    #87CEEB 0%,
+                    #1a5f7a 30%,
+                    #159895 60%,
+                    #2a6b3f 80%,
+                    #1a2e22 100%),
+                /* Texture d'eau */
+                radial-gradient(circle at 30% 70%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 30%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+            background-blend-mode: overlay, screen;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                /* Silhouettes d'oiseaux */
+                url("data:image/svg+xml,%3Csvg width='300' height='150' viewBox='0 0 300 150' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50,50 Q70,40 90,50 T130,50' stroke='white' stroke-width='3' fill='none' opacity='0.8'/%3E%3Cpath d='M150,60 Q170,50 190,60 T230,60' stroke='white' stroke-width='2' fill='none' opacity='0.6'/%3E%3Cpath d='M200,40 Q220,30 240,40 T280,40' stroke='white' stroke-width='2' fill='none' opacity='0.5'/%3E%3C/svg%3E"),
+                /* Végétation */
+                url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40,200 C50,120 70,80 40,40' stroke='%231a2e22' stroke-width='10' fill='none' opacity='0.6'/%3E%3Cpath d='M80,200 C90,140 110,100 80,60' stroke='%231a2e22' stroke-width='8' fill='none' opacity='0.5'/%3E%3Cpath d='M120,200 C130,160 150,120 120,80' stroke='%231a2e22' stroke-width='6' fill='none' opacity='0.4'/%3E%3C/svg%3E");
+            background-position:
+                top 30% right 5%,
+                bottom 0 left 5%;
+            background-repeat: no-repeat;
+            opacity: 0.8;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.3));
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            margin-bottom: 14px;
+            font-weight: 700;
+            text-shadow:
+                0 0 12px #2a6b3f,
+                2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1rem;
+            margin-bottom: 18px;
+            text-shadow:
+                0 0 8px #2a6b3f,
+                1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-primary {
+            background-color: #0077b6;
+            border-color: #0077b6;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary:hover {
+            background-color: #4a8c5e;
+            border-color: #4a8c5e;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+            text-align: center;
+            color: var(--primary-color);
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--accent-color);
+            margin: 15px auto;
+        }
+
+        /* Contact Section améliorée */
+        .contact-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .contact-card {
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .contact-info-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-info-item i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            min-width: 40px;
+            margin-right: 15px;
+        }
+
+        .contact-info-text h5 {
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+
+        .contact-info-text p {
+            margin-bottom: 0;
+            color: var(--text-light);
+        }
+
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-control {
+            height: 50px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+            padding: 12px 15px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(42, 107, 63, 0.25);
+        }
+
+        textarea.form-control {
+            height: auto;
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 8px;
+        }
+
+        .btn-contact {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-contact:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(42, 107, 63, 0.3);
+        }
+
+        .contact-methods {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .contact-method-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .contact-method-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            border: none;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+            color: white;
+        }
+
+        .btn-phone {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+        }
+
+        .btn-phone:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-email {
+            background-color: #EA4335;
+            color: white;
+            border: none;
+        }
+
+        .btn-email:hover {
+            background-color: #D14836;
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 60px 0 0;
+        }
+
+        .footer-logo img {
+            height: 70px;
+            margin-bottom: 20px;
+            background-color: transparent !important;
+            mix-blend-mode: lighten;
+        }
+
+        .footer-links h5 {
+            color: white;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-links h5:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent-color);
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            text-decoration: none;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: var(--accent-color);
+            color: var(--dark-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        /* Styles pour la carte de localisation */
+        .map-section {
+            padding: 60px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .map-section .section-title {
+            color: #2a6b3f;
+            font-size: 2.2rem;
+        }
+
+        .map-section .section-title:after {
+            background-color: #f8b400;
+            width: 100px;
+        }
+
+        .carte-container {
+            position: relative;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 15px;
+            margin-bottom: 20px;
+            height: 500px;
+            overflow: hidden;
+        }
+
+        #locationMap {
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            z-index: 1;
+        }
+
+        .legend {
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                height: 60vh;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .carte-container {
+                height: 400px !important;
+            }
+
+            .map-section .section-title {
+                font-size: 1.8rem;
+            }
+
+            .contact-methods {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                height: 50vh;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .navbar-brand img {
+                height: 50px;
+            }
+
+            .carte-container {
+                height: 350px !important;
+            }
+
+            .contact-form {
+                padding: 25px;
+            }
+        }
+    </style>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light">
+                <a class="navbar-brand" href="#">
+                    <div class="d-flex align-items-center">
+                        <img src="img/logo.png" alt="Logo Lac du Technopole" class="logo-img">
+                        <div class="nav-brand-text">
+                            <div class="nav-main-title">LAC DU TECHNOPOLE</div>
+                            <div class="nav-subtitle">DAKAR</div>
+                        </div>
+                    </div>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="dep.html">Accueil</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="decouverte.html#herodec" id="navbarDropdown1"
+                                role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Découverte
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown1">
+                                <li><a class="dropdown-item" href="decouverte.html#presentation">Présentation</a></li>
+                                <li><a class="dropdown-item" href="decouverte.html#situation-geographique">Situation
+                                        géographique</a></li>
+                                <li><a class="dropdown-item" href="decouverte.html#historique">Historique</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown2" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Biodiversité
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown2">
+                                <li><a class="dropdown-item" href="faune.html">Faune</a></li>
+                                <li><a class="dropdown-item" href="flore.html">Flore</a></li>
+                                <li><a class="dropdown-item" href="especeprotege.html">Espèces protégées</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="actualite.html">Actualités</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="contact.html">Contact</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="cartho.html">Cartothèque</a>
+                        </li>
+                        <li class="nav-item nav-search">
+                            <form class="d-flex">
+                                <div class="input-group search-box">
+                                    <input type="text" class="form-control" placeholder="Recherche...">
+                                    <button class="btn btn-search" type="submit">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Contactez la Réserve Naturelle</h1>
+                <p>Nous sommes à votre écoute pour toute question ou information sur le Lac du Technopole</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section améliorée -->
+    <section id="contact" class="section contact-section">
+        <div class="container">
+            <h2 class="section-title">Contactez-nous</h2>
+            <div class="row">
+                <div class="col-lg-8 mb-5">
+                    <div class="contact-form">
+                        <h3 class="mb-4">Envoyez-nous un message</h3>
+                        <form id="contactForm">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="name" class="form-label">Nom complet</label>
+                                        <input type="text" class="form-control" id="name" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label">Adresse email</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="subject" class="form-label">Sujet</label>
+                                <input type="text" class="form-control" id="subject" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea class="form-control" id="message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-contact">
+                                <i class="fas fa-paper-plane me-2"></i>Envoyer le message
+                            </button>
+                        </form>
+
+                        <!-- Méthodes de contact rapides -->
+                        <div class="contact-methods">
+                            <a href="https://wa.me/221709053565" class="contact-method-btn btn-whatsapp">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </a>
+                            <a href="tel:+221709053565" class="contact-method-btn btn-phone">
+                                <i class="fas fa-phone"></i> Appeler
+                            </a>
+                            <button class="contact-method-btn btn-email" onclick="openGmail()">
+                                <i class="fas fa-envelope"></i> Email
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="contact-info">
+                        <div class="contact-card bg-white p-4 mb-4">
+                            <div class="text-center">
+                                <i class="fas fa-map-marker-alt contact-icon"></i>
+                                <h4>Notre adresse</h4>
+                                <p>Rue du Technopole, Dakar, Sénégal</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <i class="fas fa-phone"></i>
+                            <div class="contact-info-text">
+                                <h5>Téléphone</h5>
+                                <p>+221 70 905 35 65</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <i class="fas fa-envelope"></i>
+                            <div class="contact-info-text">
+                                <h5>Email</h5>
+                                <p>beyemya12@gmail.com</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <i class="fas fa-clock"></i>
+                            <div class="contact-info-text">
+                                <h5>Horaires d'ouverture</h5>
+                                <p>Tous les jours de 8h à 18h</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <i class="fas fa-ticket-alt"></i>
+                            <div class="contact-info-text">
+                                <h5>Entrée</h5>
+                                <p>Gratuite</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <div class="contact-info-text">
+                                <h5>Visites guidées</h5>
+                                <p>Samedi à 9h et 15h (réservation recommandée)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section - Localisation du Lac du Technopole -->
+    <section class="map-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="section-title mb-4">Localisation du Lac du Technopole</h3>
+                    <p class="text-center mb-4">Situé au cœur de Dakar, découvrez l'emplacement exact de notre réserve
+                        naturelle</p>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="carte-container">
+                        <div id="locationMap"></div>
+                    </div>
+                    <div class="text-center mt-3">
+                        <p class="text-muted">
+                            <i class="fas fa-map-marker-alt text-danger me-2"></i>
+                            Rue du Technopole, Dakar - Sénégal
+                        </p>
+                        <small class="text-muted">Utilisez la molette de votre souris pour zoomer/dézoomer</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Questions fréquentes</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    Comment réserver une visite guidée ?
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Vous pouvez réserver une visite guidée en nous contactant par téléphone, WhatsApp ou
+                                    email.
+                                    Les visites guidées sont organisées chaque samedi à 9h et 15h. Nous recommandons de
+                                    réserver
+                                    au moins 48 heures à l'avance.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    L'entrée est-elle vraiment gratuite ?
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Oui, l'accès à la réserve naturelle est entièrement gratuit pour tous les visiteurs.
+                                    Nous encourageons la découverte de notre patrimoine naturel par le plus grand
+                                    nombre.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    Quelles sont les meilleures périodes pour visiter ?
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    La réserve est ouverte toute l'année. La période de novembre à avril est
+                                    particulièrement
+                                    intéressante pour observer les oiseaux migrateurs. Les matinées sont généralement
+                                    plus
+                                    propices à l'observation de la faune.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-logo">
+                        <img src="img/logo.png" alt="Logo Lac du Technopole">
+                    </div>
+                    La Réserve Naturelle Urbaine de la Grande Niaye de Pikine et Dépendances est un site protégé de 650
+                    hectares abritant une biodiversité exceptionnelle en plein cœur de Dakar.
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <div class="footer-links">
+                        <h5>Découverte</h5>
+                        <ul>
+                            <li><a href="#">Présentation</a></li>
+                            <li><a href="#">Géographie</a></li>
+                            <li><a href="#">Historique</a></li>
+                            <li><a href="#">Gestion</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <div class="footer-links">
+                        <h5>Biodiversité</h5>
+                        <ul>
+                            <li><a href="#">Oiseaux</a></li>
+                            <li><a href="#">Plantes</a></li>
+                            <li><a href="#">Espèces protégées</a></li>
+                            <li><a href="#">Écosystèmes</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <div class="footer-links">
+                        <h5>Visiteurs</h5>
+                        <ul>
+                            <li><a href="#">Horaires</a></li>
+                            <li><a href="#">Tarifs</a></li>
+                            <li><a href="#">Accès</a></li>
+                            <li><a href="#">Règlement</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 mb-4">
+                    <div class="footer-links">
+                        <h5>Ressources</h5>
+                        <ul>
+                            <li><a href="#">Actualités</a></li>
+                            <li><a href="#">Médias</a></li>
+                            <li><a href="#">Documents</a></li>
+                            <li><a href="#">Liens utiles</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright text-center">
+                <p class="mb-0">&copy; 2025 Réserve Naturelle du Lac du Technopole - Tous droits réservés | <a
+                        href="#">Mentions légales</a> | <a href="#">Politique de confidentialité</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Custom JS -->
+    <script>
+        // ====== FONCTIONS EMAIL QUI FONCTIONNENT ======
+        function openGmail() {
+            const email = 'beyemya12@gmail.com';
+            const subject = 'Contact Lac du Technopole';
+            const body = 'Bonjour,\n\nJe vous contacte depuis votre site web.\n\nCordialement,';
+
+            // Ouvrir Gmail Web directement - Ça fonctionne à 100%
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.open(gmailUrl, '_blank');
+
+            // Fallback après 2 secondes
+            setTimeout(() => {
+                if (confirm("Gmail ne s'ouvre pas ? Cliquez OK pour copier notre adresse email.")) {
+                    copyToClipboard(email);
+                }
+            }, 2000);
+        }
+
+        function copyToClipboard(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                alert(`✅ Copié : ${text}`);
+            } catch (err) {
+                alert(`📋 Copiez manuellement : ${text}`);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        // Gestion du formulaire de contact
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Récupérer les valeurs du formulaire
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+
+            // Construire l'URL mailto
+            const mailtoUrl = `mailto:beyemya12@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+                `Nom: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+            )}`;
+
+            // Ouvrir le client de messagerie
+            window.location.href = mailtoUrl;
+
+            // Réinitialiser le formulaire
+            this.reset();
+
+            // Afficher un message de confirmation
+            alert('Votre message a été préparé. Veuillez vérifier votre client de messagerie pour l\'envoyer.');
+        });
+
+        // ====== CARTE DE LOCALISATION POUR LE CONTACT ======
+        document.addEventListener('DOMContentLoaded', function () {
+            // Initialiser la carte de localisation
+            var locationMap = L.map('locationMap', {
+                zoomControl: true,
+                scrollWheelZoom: true,
+                doubleClickZoom: true,
+                boxZoom: true,
+                zoomSnap: 0.5,
+                zoomDelta: 1
+            }).setView([14.761932282500409, -17.405129470825194], 15);
+
+            // Couche OpenStreetMap
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+                maxZoom: 19,
+                minZoom: 10
+            }).addTo(locationMap);
+
+            // Marqueur personnalisé pour le Lac du Technopole
+            var customIcon = L.divIcon({
+                className: 'custom-location-marker',
+                html: '<div style="background-color: #2a6b3f; color: white; padding: 10px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 10px rgba(0,0,0,0.3);"><i class="fas fa-tree" style="font-size: 20px;"></i></div>',
+                iconSize: [40, 40],
+                iconAnchor: [20, 40],
+                popupAnchor: [0, -40]
+            });
+
+            // Ajouter le marqueur principal
+            var marker = L.marker([14.761932282500409, -17.405129470825194], { icon: customIcon }).addTo(locationMap);
+
+            // Popup d'information
+            marker.bindPopup(`
+                <div style="min-width: 250px;">
+                    <h5 style="color: #2a6b3f; margin-bottom: 10px;">🌊 Lac du Technopole</h5>
+                    <p style="margin: 5px 0;"><strong>Réserve Naturelle Urbaine</strong></p>
+                    <p style="margin: 5px 0; font-size: 14px;">Grande Niaye de Pikine et Dépendances</p>
+                    <hr style="margin: 10px 0;">
+                    <p style="margin: 5px 0; font-size: 13px;">
+                        <i class="fas fa-map-marker-alt text-danger"></i> 
+                        <strong>Adresse :</strong> Rue du Technopole, Dakar
+                    </p>
+                    <p style="margin: 5px 0; font-size: 13px;">
+                        <i class="fas fa-clock text-primary"></i> 
+                        <strong>Horaires :</strong> 8h - 18h tous les jours
+                    </p>
+                    <p style="margin: 5px 0; font-size: 13px;">
+                        <i class="fas fa-ticket-alt text-success"></i> 
+                        <strong>Entrée :</strong> Gratuite
+                    </p>
+                </div>
+            `).openPopup();
+
+            // Zone approximative du lac
+            var lakeArea = L.circle([14.761932282500409, -17.405129470825194], {
+                color: '#2a6b3f',
+                fillColor: '#2a6b3f',
+                fillOpacity: 0.2,
+                radius: 500
+            }).addTo(locationMap);
+
+            // Légende de la carte
+            var legend = L.control({ position: 'bottomright' });
+            legend.onAdd = function (map) {
+                var div = L.DomUtil.create('div', 'legend');
+                div.innerHTML = `
+                    <div style="background: white; padding: 10px; border-radius: 5px; box-shadow: 0 2px 10px rgba(0,0,0,0.2); font-size: 12px;">
+                        <div style="margin-bottom: 5px;"><strong>Légende :</strong></div>
+                        <div style="display: flex; align-items: center; margin-bottom: 3px;">
+                            <div style="width: 15px; height: 15px; background-color: #2a6b3f; border-radius: 50%; margin-right: 5px;"></div>
+                            <span>Lac du Technopole</span>
+                        </div>
+                        <div style="display: flex; align-items: center;">
+                            <div style="width: 15px; height: 15px; background-color: #2a6b3f; opacity: 0.2; border: 2px solid #2a6b3f; border-radius: 50%; margin-right: 5px;"></div>
+                            <span>Zone de la réserve</span>
+                        </div>
+                    </div>
+                `;
+                return div;
+            };
+            legend.addTo(locationMap);
+
+            // Redimensionner la carte après chargement
+            setTimeout(function () {
+                locationMap.invalidateSize();
+            }, 100);
+        });
+
+        // Smooth scrolling pour les liens d'ancrage
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.getAttribute('href').charAt(0) === '#') {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Découverte - Réserve Naturelle du Lac du Technopole</title>
+    <meta name="description"
+        content="Découvrez l'histoire, la situation géographique et les caractéristiques de la réserve naturelle du Lac du Technopole à Dakar.">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Open+Sans:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #2a6b3f;
+            --secondary-color: #4a8c5e;
+            --accent-color: #f8b400;
+            --light-color: #f5f9f6;
+            --dark-color: #1a2e22;
+            --text-color: #333;
+            --text-light: #777;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            margin-left: -65px;
+        }
+
+        .navbar-brand img {
+            height: 100px;
+            width: 100px;
+        }
+
+        .navbar {
+            padding: 3px 0;
+        }
+
+        .nav-link {
+            color: var(--dark-color);
+            font-weight: 700;
+            margin: 0 10px;
+            position: relative;
+            padding-left: 6px;
+            margin-right: 4px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-color);
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover:after,
+        .nav-link.active:after {
+            width: 100%;
+        }
+
+        /* Style pour le logo */
+        .logo-img {
+            height: 80px;
+            width: auto;
+        }
+
+        /* Style pour le texte du brand */
+        .nav-brand-text {
+            line-height: 1;
+            margin-left: 12px;
+        }
+
+        .nav-main-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #2a6b3f;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            position: relative;
+            display: inline-block;
+            line-height: 1.1;
+        }
+
+        .nav-main-title:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 100%;
+            height: 2px;
+            background-color: #f8b400;
+            transform: scaleX(0.8);
+            transform-origin: left center;
+            transition: transform 0.3s ease;
+        }
+
+        /* Barre de recherche navbar */
+        .nav-search {
+            margin-left: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box {
+            width: 180px;
+            transition: width 0.3s;
+        }
+
+        .search-box:focus-within {
+            width: 220px;
+        }
+
+        .search-box .form-control {
+            border-radius: 20px 0 0 20px;
+            border-right: none;
+            height: 36px;
+            font-size: 0.9rem;
+        }
+
+        .search-box .btn-search {
+            border-radius: 0 20px 20px 0;
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            padding: 0 12px;
+            height: 36px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)), url('img/flore.jpg') no-repeat center center;
+            background-size: cover;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* ...existing code... */
+        .hero h1 {
+            font-size: 2rem;
+            margin-bottom: 14px;
+            font-weight: 700;
+            text-shadow:
+                0 0 12px #2a6b3f,
+                /* Vert brillant */
+                2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1rem;
+            margin-bottom: 18px;
+            text-shadow:
+                0 0 8px #2a6b3f,
+                /* Vert brillant */
+                1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        /* ...existing code... */
+
+        .btn-primary {
+            background-color: #0077b6;
+            border-color: #0077b6;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary:hover {
+            background-color: #4a8c5e;
+            border-color: #4a8c5e;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+            text-align: center;
+            color: var(--primary-color);
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--accent-color);
+            margin: 15px auto;
+        }
+
+        /* Cards */
+        .card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            margin-bottom: 30px;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .card-title {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* Features */
+        .feature-box {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            transition: all 0.3s;
+            height: 100%;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-box {
+            background: #fff;
+            transition: 0.3s;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon i {
+            padding: 15px;
+            border-radius: 50%;
+            background: rgba(42, 107, 63, 0.1);
+        }
+
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            width: 4px;
+            height: 100%;
+            background: var(--primary-color);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            width: 45%;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Map */
+        .map-container {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .presentation .col-lg-6 img {
+            height: 800px;
+            object-fit: cover;
+        }
+
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            border-bottom: 3px solid var(--primary-color);
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .nav-tabs .nav-link {
+            border: none;
+            color: var(--text-light);
+            font-weight: 600;
+            padding: 15px 25px;
+            margin: 0 5px;
+            border-radius: 5px 5px 0 0;
+        }
+
+        .nav-tabs .nav-link.active {
+            color: var(--primary-color);
+            background-color: white;
+            border: none;
+            border-bottom: 4px solid var(--accent-color);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 60px 0 0;
+        }
+
+        .footer-logo img {
+            height: 70px;
+            margin-bottom: 20px;
+            background-color: transparent !important;
+            mix-blend-mode: lighten;
+        }
+
+        .footer-links h5 {
+            color: white;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-links h5:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent-color);
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            text-decoration: none;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: var(--accent-color);
+            color: var(--dark-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-content {
+                width: calc(100% - 80px);
+                margin-left: 80px !important;
+            }
+
+            .timeline-item::after {
+                left: 30px;
+            }
+
+            .nav-tabs .nav-link {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                height: 50vh;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .nav-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .nav-tabs .nav-link {
+                margin-bottom: 5px;
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                height: 40vh;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .navbar-brand img {
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light">
+                <a class="navbar-brand" href="#">
+                    <div class="d-flex align-items-center">
+                        <img src="img/logo.png" alt="Logo Lac du Technopole" class="logo-img">
+                        <div class="nav-brand-text">
+                            <div class="nav-main-title">LAC DU TECHNOPOLE</div>
+                            <div class="nav-subtitle">DAKAR</div>
+                        </div>
+                    </div>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="dep.html">Accueil</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="decouverte.html#herodec" id="navbarDropdown1"
+                                role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Découverte
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown1">
+                                <li><a class="dropdown-item" href="decouverte.html#presentation">Présentation</a></li>
+                                <li><a class="dropdown-item" href="decouverte.html#situation-geographique">Situation
+                                        géographique</a></li>
+                                <li><a class="dropdown-item" href="decouverte.html#historique">Historique</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown2" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Biodiversité
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown2">
+                                <li><a class="dropdown-item" href="faune.html">Faune</a></li>
+                                <li><a class="dropdown-item" href="flore.html">Flore</a></li>
+                                <li><a class="dropdown-item" href="especeprotege.html">Espèces protégées</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="actualite.html">Actualités</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="dep.html#contact">Contact</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="cartho.html">Cartothèque</a>
+                        </li>
+                        <li class="nav-item nav-search">
+                            <form class="d-flex">
+                                <div class="input-group search-box">
+                                    <input type="text" class="form-control" placeholder="Recherche...">
+                                    <button class="btn btn-search" type="submit">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero"  id="herodec">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Découverte du Lac du Technopole</h1>
+                <p>Explorez les richesses naturelles et l'histoire de ce joyau écologique dakarois</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <section class="section bg-light py-4">
+        <div class="container">
+            <ul class="nav nav-tabs" id="discoveryTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="presentation-tab" data-bs-toggle="tab"
+                        data-bs-target="#presentation" type="button" role="tab" aria-controls="presentation"
+                        aria-selected="true">
+                        <i class="fas fa-info-circle me-2"></i>Présentation
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="geography-tab" data-bs-toggle="tab"
+                        data-bs-target="#situation-geographique" type="button" role="tab"
+                        aria-controls="situation-geographique" aria-selected="false">
+                        <i class="fas fa-map-marked-alt me-2"></i>Situation géographique
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="history-tab" data-bs-toggle="tab" data-bs-target="#historique"
+                        type="button" role="tab" aria-controls="historique" aria-selected="false">
+                        <i class="fas fa-history me-2"></i>Historique
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Tab Content -->
+    <div class="tab-content" id="discoveryTabContent">
+        <!-- Présentation Section -->
+        <section id="presentation" class="section content-section py-5 active" role="tabpanel"
+            aria-labelledby="presentation-tab">
+            <div class="container">
+                <div class="row h-100 align-items-center" style="min-height: 420px;">
+                    <!-- Image -->
+                    <div class="col-lg-6 h-100 d-flex">
+                        <img src="img/IMG-20250503-WA0109.jpg" alt="Vue aérienne du Lac du Technopole"
+                            class="img-fluid rounded shadow w-100 h-100 object-fit-cover">
+                    </div>
+                    <!-- Texte -->
+                    <div class="col-lg-6 h-100 d-flex flex-column justify-content-center">
+                        <h2 class="section-title mb-3">Présentation de la RNUGNPD</h2>
+                        <p class="lead">
+                            La Réserve Naturelle Urbaine de la Grande Niaye de Pikine et Dépendances (RNUGNPD)
+                            est un site protégé de <strong>650 hectares</strong>, situé au cœur de l’agglomération
+                            dakaroise.
+                        </p>
+                        <p>
+                            Créée par <strong>décret n°2019-748 du 29 mars 2019</strong>, elle constitue aujourd’hui un
+                            poumon écologique majeur
+                            de Dakar, reconnu comme <strong>site Ramsar en 2021</strong>.
+                        </p>
+                        <p>Ses principaux objectifs sont :</p>
+                        <ul>
+                            <li>Gérer rationnellement les services écosystémiques</li>
+                            <li>Réduire la vulnérabilité des populations face aux inondations</li>
+                            <li>Augmenter la résilience des communautés</li>
+                            <li>Restaurer et maintenir les fonctions écologiques de la zone humide</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bande chiffres clés pour Présentation -->
+            <section class="stats-section py-5" style="background:#f5f9f7;">
+                <div class="container">
+                    <h3 class="text-center mb-4" style="color: var(--primary-color);">Chiffres clés de la réserve</h3>
+                    <div class="row text-center g-4">
+                        <div class="col-md-3">
+                            <div class="feature-box p-4 shadow-sm rounded bg-white h-100">
+                                <div class="feature-icon mb-3">
+                                    <i class="fas fa-water fa-2x text-primary"></i>
+                                </div>
+                                <h4 class="fw-bold">650 ha</h4>
+                                <p>Superficie totale</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="feature-box p-4 shadow-sm rounded bg-white h-100">
+                                <div class="feature-icon mb-3">
+                                    <i class="fas fa-dove fa-2x text-success"></i>
+                                </div>
+                                <h4 class="fw-bold">239</h4>
+                                <p>Espèces d’oiseaux</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="feature-box p-4 shadow-sm rounded bg-white h-100">
+                                <div class="feature-icon mb-3">
+                                    <i class="fas fa-water-ladder fa-2x text-info"></i>
+                                </div>
+                                <h4 class="fw-bold">8</h4>
+                                <p>Lacs interconnectés</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="feature-box p-4 shadow-sm rounded bg-white h-100">
+                                <div class="feature-icon mb-3">
+                                    <i class="fas fa-globe-africa fa-2x text-warning"></i>
+                                </div>
+                                <h4 class="fw-bold">Ramsar</h4>
+                                <p>Site d’importance internationale</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Situation géographique Section -->
+        <section id="situation-geographique" class="section content-section bg-light" role="tabpanel"
+            aria-labelledby="geography-tab">
+            <div class="container">
+                <h2 class="section-title">Situation géographique</h2>
+                <div class="row">
+                    <div class="col-lg-6">
+                        <h3>Localisation précise</h3>
+                        <p>Le Lac du Technopole est situé en plein cœur de Dakar, à proximité immédiate du parc des
+                            expositions et du centre des affaires, ce qui en fait un cas unique de zone humide préservée
+                            en milieu urbain dense.</p>
+
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h5><i class="fas fa-map-marker-alt text-primary me-2"></i> Coordonnées GPS</h5>
+                                        <p>14°43'43.0"N 17°28'15.0"W<br>14.728611, -17.470833</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5><i class="fas fa-location-arrow text-primary me-2"></i> Adresse</h5>
+                                        <p>Rue du Technopole, Dakar, Sénégal<br>À proximité du CICES et de l'UCAD</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3>Comment s'y rendre</h3>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="feature-box">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-bus"></i>
+                                    </div>
+                                    <h4>En transport en commun</h4>
+                                    <p>Lignes de bus 10, 12, 23 - Arrêt "Technopole"<br>Taxi collectif depuis la Place
+                                        de l'Indépendance</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="feature-box">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-car"></i>
+                                    </div>
+                                    <h4>En voiture</h4>
+                                    <p>Parking gratuit disponible à 200 mètres de l'entrée principale<br>Suivre la
+                                        signalisation "Réserve Naturelle"</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="map-container">
+                            <img src="img/ZONE.png" alt="Carte de la réserve" class="img-fluid rounded shadow mb-4"
+                                style="width:100%; height:370px; object-fit:cover;">
+                        </div>
+
+                        <div class="card mt-4">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="fas fa-clock me-2 text-primary"></i>Horaires
+                                    d'ouverture</h5>
+                                <table class="table">
+                                    <tr>
+                                        <td>Lundi - Vendredi</td>
+                                        <td>8h - 18h</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Samedi</td>
+                                        <td>9h - 17h</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Dimanche</td>
+                                        <td>10h - 16h</td>
+                                    </tr>
+                                </table>
+                                <p class="text-muted"><small>Des visites guidées sont organisées chaque samedi à 9h
+                                        et
+                                        15h. Réservation recommandée.</small></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bande chiffres clés pour Situation géographique -->
+            <section class="stats-section py-5" style="background:#f5f9f7;">
+                <div class="container">
+                    <h3 class="text-center mb-4" style="color: var(--primary-color);">Chiffres clés de la réserve
+                    </h3>
+                    <div class="row text-center g-4">
+                        <div class="col-md-3">
+                            <div class="feature-box p-4 shadow-sm rounded bg-white h-100">
+                                <div class="feature-icon mb-3">
+                                    <i class="fas fa-water fa-2x text-primary"></i>
+                                </div>
+                                <h4 class="fw-bold">650 ha</h4>
+                                <p>Superficie totale</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="feature-box p-4 shadow-sm rounded bg-white h-100">
+                                <div class="feature-icon mb-3">
+                                    <i class="fas fa-dove fa-2x text-success"></i>
+                                </div>
+                                <h4 class="fw-bold">239</h4>
+                                <p>Espèces d’oiseaux</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="feature-box p-4 shadow-sm rounded bg-white h-100">
+                                <div class="feature-icon mb-3">
+                                    <i class="fas fa-water-ladder fa-2x text-info"></i>
+                                </div>
+                                <h4 class="fw-bold">8</h4>
+                                <p>Lacs interconnectés</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="feature-box p-4 shadow-sm rounded bg-white h-100">
+                                <div class="feature-icon mb-3">
+                                    <i class="fas fa-globe-africa fa-2x text-warning"></i>
+                                </div>
+                                <h4 class="fw-bold">Ramsar</h4>
+                                <p>Site d’importance internationale</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Historique Section -->
+        <section id="historique" class="section content-section" role="tabpanel" aria-labelledby="history-tab">
+            <div class="container">
+                <h2 class="section-title">Historique de la RNUGNPD</h2>
+                <p class="lead text-center mb-5">Quatre périodes majeures ont marqué l'histoire de ce site exceptionnel
+                </p>
+
+                <!-- Timeline mise à jour -->
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h4>1880-1950 - Période des origines</h4>
+                            <p>Création de « Ndinguala » (1885), lieu de retraite spirituelle pour la communauté
+                                Layenne. En 1914, déplacement du village de Cambérène à cause de la peste. La zone
+                                servait de champ de tir pour les armées.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h4>1950-1980 - Arrivée des populations</h4>
+                            <p>Arrivée progressive des autochtones (Lébous et Mandingues) qui pratiquent agriculture,
+                                chasse et coupe de bois. Début de la pêche dans les années 1970, interrompue par la
+                                grande sécheresse.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h4>1980-2010 - Période des grandes agressions</h4>
+                            <p>Création de la station d'épuration de l'ONAS, aménagement de la cité Hippodrome, création
+                                du Technopole (1990), Golf Club, et infrastructures majeures. Urbanisation croissante et
+                                menaces sur la biodiversité.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h4>2010-2019 - Prise de conscience et protection</h4>
+                            <p>Mobilisation des associations environnementales, plaidoyer pour le classement,
+                                recommandation de la Pré-COP 2018, et finalement classement en réserve naturelle urbaine
+                                en 2019.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <h4>2019 à aujourd'hui - Période de conservation</h4>
+                            <p>Mise en place de la gestion, élaboration du plan d'aménagement et de gestion,
+                                installation du comité de gestion, et développement des activités de conservation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bande chiffres clés pour Historique -->
+            <section class="stats-section py-5" style="background:#f5f9f7;">
+                <div class="container">
+                    <h3 class="text-center mb-4" style="color: var(--primary-color);">Chiffres clés de la réserve</h3>
+                    <div class="row text-center g-4">
+                        <div class="col-md-3">
+                            <div class="feature-box p-4 shadow-sm rounded bg-white h-100">
+                                <div class="feature-icon mb-3">
+                                    <i class="fas fa-water fa-2x text-primary"></i>
+                                </div>
+                                <h4 class="fw-bold">650 ha</h4>
+                                <p>Superficie totale</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="feature-box p-4 shadow-sm rounded bg-white h-100">
+                                <div class="feature-icon mb-3">
+                                    <i class="fas fa-dove fa-2x text-success"></i>
+                                </div>
+                                <h4 class="fw-bold">239</h4>
+                                <p>Espèces d’oiseaux</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="feature-box p-4 shadow-sm rounded bg-white h-100">
+                                <div class="feature-icon mb-3">
+                                    <i class="fas fa-water-ladder fa-2x text-info"></i>
+                                </div>
+                                <h4 class="fw-bold">8</h4>
+                                <p>Lacs interconnectés</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="feature-box p-4 shadow-sm rounded bg-white h-100">
+                                <div class="feature-icon mb-3">
+                                    <i class="fas fa-globe-africa fa-2x text-warning"></i>
+                                </div>
+                                <h4 class="fw-bold">Ramsar</h4>
+                                <p>Site d’importance internationale</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </div>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-logo">
+                        <img src="img/logo.png" alt="Logo Lac du Technopole">
+                    </div>
+                    <p>La Réserve Naturelle du Lac du Technopole est un site protégé abritant une biodiversité
+                        exceptionnelle en plein cœur de Dakar.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <div class="footer-links">
+                        <h5>Découverte</h5>
+                        <ul>
+                            <li><a href="decouverte.html">Présentation</a></li>
+                            <li><a href="decouverte.html#situation-geographique">Géographie</a></li>
+                            <li><a href="decouverte.html#historique">Historique</a></li>
+                            <li><a href="#">Gestion</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <div class="footer-links">
+                        <h5>Biodiversité</h5>
+                        <ul>
+                            <li><a href="faune.html">Faune</a></li>
+                            <li><a href="flore.html">Flore</a></li>
+                            <li><a href="especes-protegees.html">Espèces protégées</a></li>
+                            <li><a href="#">Écosystèmes</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <div class="footer-links">
+                        <h5>Visiteurs</h5>
+                        <ul>
+                            <li><a href="#">Horaires</a></li>
+                            <li><a href="#">Tarifs</a></li>
+                            <li><a href="#">Accès</a></li>
+                            <li><a href="#">Règlement</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 mb-4">
+                    <div class="footer-links">
+                        <h5>Ressources</h5>
+                        <ul>
+                            <li><a href="actualites.html">Actualités</a></li>
+                            <li><a href="#">Médias</a></li>
+                            <li><a href="#">Documents</a></li>
+                            <li><a href="#">Liens utiles</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright text-center">
+                <p class="mb-0">&copy; 2025 Réserve Naturelle du Lac du Technopole - Tous droits réservés | <a
+                        href="#">Mentions légales</a> | <a href="#">Politique de confidentialité</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Gestion des onglets
+            const triggerTabList = document.querySelectorAll('#discoveryTabs button');
+            triggerTabList.forEach(triggerEl => {
+                triggerEl.addEventListener('click', function (event) {
+                    event.preventDefault();
+                    const tabTrigger = new bootstrap.Tab(this);
+                    tabTrigger.show();
+                });
+            });
+
+            // Gestion de l'URL avec hash pour ouvrir le bon onglet
+            if (window.location.hash) {
+                const hash = window.location.hash;
+                const triggerEl = document.querySelector(`#discoveryTabs button[data-bs-target="${hash}"]`);
+                if (triggerEl) {
+                    bootstrap.Tab.getInstance(triggerEl).show();
+                }
+            }
+
+            // Mise à jour de l'URL quand on change d'onglet
+            const tabEls = document.querySelectorAll('button[data-bs-toggle="tab"]');
+            tabEls.forEach(tabEl => {
+                tabEl.addEventListener('shown.bs.tab', function (event) {
+                    const target = event.target.getAttribute('data-bs-target');
+                    history.pushState(null, null, target);
+                });
+            });
+
+            // Animation de la recherche
+            const searchInput = document.querySelector('.search-box input');
+            if (searchInput) {
+                searchInput.addEventListener('focus', function () {
+                    this.parentElement.style.width = '220px';
+                });
+
+                searchInput.addEventListener('blur', function () {
+                    if (!this.value) {
+                        this.parentElement.style.width = '180px';
+                    }
+                });
+            }
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    // Empêche seulement si le lien est interne (pas de .html avant le #)
+                    if (this.getAttribute('href').charAt(0) === '#') {
+                        e.preventDefault();
+                        const targetId = this.getAttribute('href');
+                        if (targetId === '#') return;
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galerie Complète - Lac du Technopole</title>
+    <!-- Mêmes liens CSS que votre page principale -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Open+Sans:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2a6b3f;
+            --secondary-color: #4a8c5e;
+            --accent-color: #f8b400;
+            --light-color: #f5f9f6;
+            --dark-color: #1a2e22;
+            --text-color: #333;
+            --text-light: #777;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            margin-left: -65px;
+        }
+
+
+        .navbar-brand img {
+            height: 100px;
+            /* Augmenté de 60px à 100px */
+            width: 100px;
+            /* Ajouté pour correspondre à la hauteur */
+        }
+
+        .navbar {
+
+            padding: 15px 0;
+            /* Augmenté de 15px à 25px */
+        }
+
+        .nav-link {
+            color: var(--dark-color);
+            font-weight: 700;
+            margin: 0 10px;
+            position: relative;
+            padding-left: 6px;
+            margin-right: 4px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-color);
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover:after,
+        .nav-link.active:after {
+            width: 100%;
+        }
+
+        /* Style pour le logo */
+        .logo-img {
+            height: 80px;
+            width: auto;
+        }
+
+
+
+        .nav-main-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #2a6b3f;
+            /* Couleur verte comme dans votre thème */
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            position: relative;
+            display: inline-block;
+            line-height: 1.1;
+        }
+
+        .nav-main-title:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 100%;
+            height: 2px;
+            background-color: #f8b400;
+            /* Couleur accent comme dans votre thème */
+            transform: scaleX(0.8);
+            transform-origin: left center;
+            transition: transform 0.3s ease;
+        }
+
+
+        /* Barre de recherche navbar */
+        .nav-search {
+            margin-left: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box {
+            width: 180px;
+            transition: width 0.3s;
+        }
+
+        .search-box:focus-within {
+            width: 220px;
+        }
+
+        .search-box .form-control {
+            border-radius: 20px 0 0 20px;
+            border-right: none;
+            height: 36px;
+            font-size: 0.9rem;
+        }
+
+        .search-box .btn-search {
+            border-radius: 0 20px 20px 0;
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            padding: 0 12px;
+            height: 36px;
+        }
+
+        /* Version mobile */
+        @media (max-width: 992px) {
+            .nav-search {
+                margin: 10px 0 0 0;
+                width: 100%;
+            }
+
+            .search-box {
+                width: 100% !important;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)), url('img/lac.webp') no-repeat center center;
+            background-size: cover;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* ...existing code... */
+        .hero h1 {
+            font-size: 2rem;
+            margin-bottom: 14px;
+            font-weight: 700;
+            text-shadow:
+                0 0 12px #2a6b3f,
+                /* Vert brillant */
+                2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1rem;
+            margin-bottom: 18px;
+            text-shadow:
+                0 0 8px #2a6b3f,
+                /* Vert brillant */
+                1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        /* ...existing code... */
+
+        .btn-primary {
+            background-color: #0077b6;
+            /* Bleu similaire au logo */
+            border-color: #0077b6;
+            padding: 12px 30px;
+            /* Légèrement plus grand */
+            border-radius: 30px;
+            font-weight: 600;
+            /* Plus gras */
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+            /* Espacement des lettres */
+        }
+
+        .btn-primary:hover {
+            background-color: #4a8c5e;
+            /* Vert légèrement plus foncé au survol */
+            border-color: #4a8c5e;
+            transform: translateY(-3px);
+            /* Effet de levée plus prononcé */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            /* Ombre au survol */
+        }
+
+        /* Styles pour la carte interactive */
+        /* Styles pour la carte interactive des lacs */
+        .carte-lacs-container {
+            position: relative;
+            background-color: #e9f5ec;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .carte-image {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .lac-point {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background-color: var(--primary-color);
+            border: 3px solid white;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 0 0 rgba(42, 107, 63, 0.5);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .lac-point:hover,
+        .lac-point.active {
+            transform: scale(1.2);
+            box-shadow: 0 0 0 8px rgba(42, 107, 63, 0.2);
+            background-color: var(--accent-color);
+        }
+
+        .lac-etiquette {
+            position: absolute;
+            background-color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 9;
+            white-space: nowrap;
+        }
+
+        .lac-etiquette:hover,
+        .lac-etiquette.active {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .lac-details {
+            background-color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            height: 100%;
+        }
+
+        .lac-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .lac-nom {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+            text-align: center;
+            color: var(--primary-color);
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--accent-color);
+            margin: 15px auto;
+        }
+
+        /* Cards */
+        .card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            margin-bottom: 30px;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .card-title {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+
+        /* Features */
+        .feature-box {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            transition: all 0.3s;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        /* Gallery */
+        /* Styles pour la galerie améliorée */
+        .gallery-item {
+            margin-bottom: 30px;
+            overflow: hidden;
+            border-radius: 10px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            height: 250px;
+            /* Hauteur fixe */
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Recadre l'image pour remplir le conteneur */
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(42, 107, 63, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            border-radius: 10px;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-modal .modal-content {
+            border-radius: 15px;
+            overflow: hidden;
+            border: none;
+        }
+
+        .gallery-modal .modal-header {
+            border-bottom: none;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+        }
+
+        .gallery-modal .modal-body {
+            padding: 0;
+            position: relative;
+            background: #000;
+        }
+
+        .gallery-modal-img {
+            width: 100%;
+            height: 70vh;
+            object-fit: contain;
+            background: #000;
+            transition: transform 0.3s ease;
+            cursor: zoom-in;
+        }
+
+        .gallery-modal .btn-close {
+            filter: invert(1);
+            opacity: 0.8;
+        }
+
+        .gallery-modal .btn-close:hover {
+            opacity: 1;
+        }
+
+        .gallery-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .gallery-nav-btn:hover {
+            background: rgba(42, 107, 63, 0.9);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .gallery-nav-btn.prev {
+            left: 20px;
+        }
+
+        .gallery-nav-btn.next {
+            right: 20px;
+        }
+
+        .gallery-zoom-controls {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .gallery-zoom-btn {
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-zoom-btn:hover {
+            background: rgba(42, 107, 63, 0.9);
+            transform: scale(1.1);
+        }
+
+        .gallery-counter {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            z-index: 1000;
+        }
+
+        .zoomed {
+            transform: scale(1.5);
+            cursor: grab;
+        }
+
+        .zoomed:active {
+            cursor: grabbing;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-modal-img {
+                height: 50vh;
+            }
+
+            .gallery-nav-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+
+            .gallery-nav-btn.prev {
+                left: 10px;
+            }
+
+            .gallery-nav-btn.next {
+                right: 10px;
+            }
+
+            .gallery-zoom-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Testimonials */
+        .testimonial {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .testimonial-content {
+            position: relative;
+            padding: 20px;
+            margin-bottom: 20px;
+            background: var(--light-color);
+            border-radius: 5px;
+        }
+
+        .testimonial-content:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 30px;
+            border-width: 15px 15px 0;
+            border-style: solid;
+            border-color: var(--light-color) transparent;
+        }
+
+        .testimonial-author img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-control {
+            height: 50px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        textarea.form-control {
+            height: auto;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 60px 0 0;
+        }
+
+        .footer-logo img {
+            height: 70px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links h5 {
+            color: white;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-links h5:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent-color);
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Footer Logo */
+        /* Footer Logo - Modification pour l'adapter au fond sombre */
+        .footer-logo img {
+            height: 70px;
+            margin-bottom: 20px;
+            background-color: transparent !important;
+            mix-blend-mode: lighten;
+
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: var(--accent-color);
+            color: var(--dark-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                height: 60vh;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                height: 50vh;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .navbar-brand img {
+                height: 50px;
+            }
+        }
+    </style>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light">
+                <a class="navbar-brand" href="#">
+                    <div class="d-flex align-items-center">
+                        <img src="img/logo.png" alt="Logo Lac du Technopole" class="logo-img">
+                        <div class="nav-brand-text">
+                            <div class="nav-main-title">LAC DU TECHNOPOLE</div>
+                            <div class="nav-subtitle">DAKAR</div>
+                        </div>
+                    </div>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="dep.html">Accueil</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="decouverte.html#herodec" id="navbarDropdown1"
+                                role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Découverte
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown1">
+                                <li><a class="dropdown-item" href="decouverte.html#presentation">Présentation</a></li>
+                                <li><a class="dropdown-item" href="decouverte.html#situation-geographique">Situation
+                                        géographique</a></li>
+                                <li><a class="dropdown-item" href="decouverte.html#historique">Historique</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown2" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Biodiversité
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown2">
+                                <li><a class="dropdown-item" href="faune.html">Faune</a></li>
+                                <li><a class="dropdown-item" href="flore.html">Flore</a></li>
+                                <li><a class="dropdown-item" href="especeprotege.html">Espèces protégées</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="actualite.html">Actualités</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="dep.html#contact">Contact</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="cartho.html">Cartothèque</a>
+                        </li>
+                        <li class="nav-item nav-search">
+                            <form class="d-flex">
+                                <div class="input-group search-box">
+                                    <input type="text" class="form-control" placeholder="Recherche...">
+                                    <button class="btn btn-search" type="submit">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!DOCTYPE html>
+    <html lang="fr">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Galerie Immersive - Lac du Technopole</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link
+            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap"
+            rel="stylesheet">
+
+        <style>
+            :root {
+                --primary-color: #2a6b3f;
+                --secondary-color: #4a8c5e;
+                --accent-color: #f8b400;
+                --dark-color: #1a2e22;
+                --light-color: #f8fdf9;
+                --gradient-primary: linear-gradient(135deg, #2a6b3f 0%, #4a8c5e 100%);
+                --gradient-accent: linear-gradient(135deg, #f8b400 0%, #ffd166 100%);
+                --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.08);
+                --shadow-medium: 0 15px 40px rgba(0, 0, 0, 0.12);
+                --shadow-strong: 0 25px 60px rgba(0, 0, 0, 0.15);
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Open Sans', sans-serif;
+                background: linear-gradient(135deg, #f8fdf9 0%, #e8f5e9 100%);
+                color: #333;
+                overflow-x: hidden;
+            }
+
+            h1,
+            h2,
+            h3,
+            h4,
+            h5,
+            h6 {
+                font-family: 'Montserrat', sans-serif;
+                font-weight: 600;
+            }
+
+            /* Header Animé */
+            .hero-gallery {
+                background: linear-gradient(135deg, rgba(42, 107, 63, 0.9) 0%, rgba(26, 46, 34, 0.9) 100%),
+                    url('img/lac.webp') center/cover;
+                height: 60vh;
+                display: flex;
+                align-items: center;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .hero-gallery::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+                animation: float 20s ease-in-out infinite;
+            }
+
+            @keyframes float {
+
+                0%,
+                100% {
+                    transform: translateY(0px) rotate(0deg);
+                }
+
+                50% {
+                    transform: translateY(-20px) rotate(180deg);
+                }
+            }
+
+            .hero-content {
+                position: relative;
+                z-index: 2;
+                text-align: center;
+                color: white;
+            }
+
+            .hero-title {
+                font-size: 4rem;
+                font-weight: 700;
+                margin-bottom: 1rem;
+                text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+                background: linear-gradient(135deg, #fff 0%, #f8b400 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+
+            .hero-subtitle {
+                font-size: 1.3rem;
+                opacity: 0.9;
+                margin-bottom: 2rem;
+            }
+
+            /* Filtres Modernes */
+            .filter-section {
+                background: white;
+                padding: 2rem 0;
+                box-shadow: var(--shadow-soft);
+                position: sticky;
+                top: 0;
+                z-index: 100;
+            }
+
+            .filter-btn {
+                background: white;
+                border: 2px solid #e0e0e0;
+                color: #666;
+                padding: 12px 25px;
+                border-radius: 50px;
+                margin: 0 8px 10px;
+                transition: all 0.3s ease;
+                font-weight: 500;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .filter-btn::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: var(--gradient-primary);
+                transition: left 0.3s ease;
+                z-index: -1;
+            }
+
+            .filter-btn:hover::before,
+            .filter-btn.active::before {
+                left: 0;
+            }
+
+            .filter-btn:hover,
+            .filter-btn.active {
+                color: white;
+                border-color: var(--primary-color);
+                transform: translateY(-2px);
+                box-shadow: var(--shadow-medium);
+            }
+
+            /* Grille de Galerie Masonry */
+            .gallery-grid {
+                padding: 4rem 0;
+            }
+
+            .masonry-grid {
+                column-count: 4;
+                column-gap: 1.5rem;
+            }
+
+            @media (max-width: 1200px) {
+                .masonry-grid {
+                    column-count: 3;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .masonry-grid {
+                    column-count: 2;
+                }
+            }
+
+            @media (max-width: 576px) {
+                .masonry-grid {
+                    column-count: 1;
+                }
+            }
+
+            .gallery-item {
+                break-inside: avoid;
+                margin-bottom: 1.5rem;
+                position: relative;
+                border-radius: 20px;
+                overflow: hidden;
+                box-shadow: var(--shadow-soft);
+                transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                cursor: pointer;
+                background: white;
+            }
+
+            .gallery-item:hover {
+                transform: translateY(-10px) scale(1.02);
+                box-shadow: var(--shadow-strong);
+            }
+
+            .gallery-img {
+                width: 100%;
+                height: auto;
+                display: block;
+                transition: transform 0.6s ease;
+            }
+
+            .gallery-item:hover .gallery-img {
+                transform: scale(1.1);
+            }
+
+            .gallery-overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: linear-gradient(180deg, transparent 0%, rgba(42, 107, 63, 0.9) 100%);
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                padding: 2rem;
+                opacity: 0;
+                transition: all 0.4s ease;
+            }
+
+            .gallery-item:hover .gallery-overlay {
+                opacity: 1;
+            }
+
+            .gallery-category {
+                background: var(--gradient-accent);
+                color: var(--dark-color);
+                padding: 6px 15px;
+                border-radius: 20px;
+                font-size: 0.8rem;
+                font-weight: 600;
+                margin-bottom: 1rem;
+                display: inline-block;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            .gallery-title {
+                color: white;
+                font-size: 1.3rem;
+                font-weight: 600;
+                margin-bottom: 0.5rem;
+                text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            }
+
+            .gallery-description {
+                color: rgba(255, 255, 255, 0.9);
+                font-size: 0.9rem;
+                line-height: 1.5;
+            }
+
+            /* Effets Spéciaux */
+            .floating-elements {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                pointer-events: none;
+                z-index: -1;
+            }
+
+            .floating-element {
+                position: absolute;
+                background: var(--gradient-primary);
+                border-radius: 50%;
+                opacity: 0.1;
+                animation: floatElement 15s infinite ease-in-out;
+            }
+
+            @keyframes floatElement {
+
+                0%,
+                100% {
+                    transform: translateY(0px) rotate(0deg);
+                }
+
+                33% {
+                    transform: translateY(-100px) rotate(120deg);
+                }
+
+                66% {
+                    transform: translateY(-50px) rotate(240deg);
+                }
+            }
+
+            /* Statistiques */
+            .stats-section {
+                background: var(--gradient-primary);
+                color: white;
+                padding: 4rem 0;
+                text-align: center;
+            }
+
+            .stat-item {
+                padding: 2rem;
+            }
+
+            .stat-number {
+                font-size: 3rem;
+                font-weight: 700;
+                margin-bottom: 0.5rem;
+                background: linear-gradient(135deg, #fff 0%, #f8b400 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+
+            .stat-label {
+                font-size: 1.1rem;
+                opacity: 0.9;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            /* Modal Amélioré */
+            .gallery-modal .modal-content {
+                border: none;
+                border-radius: 25px;
+                overflow: hidden;
+                box-shadow: var(--shadow-strong);
+            }
+
+            .gallery-modal .modal-header {
+                background: var(--gradient-primary);
+                border: none;
+                color: white;
+                padding: 1.5rem 2rem;
+            }
+
+            .gallery-modal .modal-body {
+                padding: 0;
+                position: relative;
+                background: #000;
+            }
+
+            .gallery-modal-img {
+                width: 100%;
+                height: 70vh;
+                object-fit: contain;
+                background: #000;
+            }
+
+            .modal-nav-btn {
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                background: rgba(255, 255, 255, 0.2);
+                backdrop-filter: blur(10px);
+                border: 2px solid rgba(255, 255, 255, 0.3);
+                color: white;
+                width: 70px;
+                height: 70px;
+                border-radius: 50%;
+                font-size: 1.5rem;
+                transition: all 0.3s ease;
+                z-index: 1000;
+            }
+
+            .modal-nav-btn:hover {
+                background: var(--gradient-accent);
+                color: var(--dark-color);
+                transform: translateY(-50%) scale(1.1);
+                border-color: transparent;
+            }
+
+            .modal-nav-btn.prev {
+                left: 2rem;
+            }
+
+            .modal-nav-btn.next {
+                right: 2rem;
+            }
+
+            .modal-zoom-controls {
+                position: absolute;
+                bottom: 2rem;
+                right: 2rem;
+                display: flex;
+                gap: 1rem;
+                z-index: 1000;
+            }
+
+            .modal-zoom-btn {
+                background: rgba(255, 255, 255, 0.2);
+                backdrop-filter: blur(10px);
+                border: 2px solid rgba(255, 255, 255, 0.3);
+                color: white;
+                width: 60px;
+                height: 60px;
+                border-radius: 50%;
+                font-size: 1.3rem;
+                transition: all 0.3s ease;
+            }
+
+            .modal-zoom-btn:hover {
+                background: var(--gradient-accent);
+                color: var(--dark-color);
+                transform: scale(1.1);
+                border-color: transparent;
+            }
+
+            .modal-counter {
+                position: absolute;
+                bottom: 2rem;
+                left: 2rem;
+                background: rgba(255, 255, 255, 0.2);
+                backdrop-filter: blur(10px);
+                color: white;
+                padding: 12px 20px;
+                border-radius: 25px;
+                font-size: 1rem;
+                font-weight: 600;
+                z-index: 1000;
+            }
+
+            /* Footer */
+            .gallery-footer {
+                background: var(--dark-color);
+                color: white;
+                padding: 3rem 0;
+                text-align: center;
+            }
+
+            .back-to-top {
+                background: var(--gradient-accent);
+                color: var(--dark-color);
+                border: none;
+                padding: 15px 30px;
+                border-radius: 50px;
+                font-weight: 600;
+                margin-top: 2rem;
+                transition: all 0.3s ease;
+            }
+
+            .back-to-top:hover {
+                transform: translateY(-3px);
+                box-shadow: var(--shadow-medium);
+            }
+        </style>
+    </head>
+
+    <body>
+        <!-- Header Héro -->
+        <section class="hero-gallery">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Galerie Immersive</h1>
+                    <p class="hero-subtitle">Découvrez la beauté préservée du Lac du Technopole à travers nos plus
+                        belles photographies</p>
+                    <div class="mt-4">
+                        <span class="badge bg-warning text-dark fs-6 p-3 me-2">📸 150+ Photos</span>
+                        <span class="badge bg-light text-dark fs-6 p-3">🌿 4 Catégories</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filtres -->
+        <section class="filter-section">
+            <div class="container text-center">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fas fa-th-large me-2"></i>Toutes
+                </button>
+                <button class="filter-btn" data-filter="paysage">
+                    <i class="fas fa-mountain me-2"></i>Paysages
+                </button>
+                <button class="filter-btn" data-filter="faune">
+                    <i class="fas fa-dove me-2"></i>Faune
+                </button>
+                <button class="filter-btn" data-filter="flore">
+                    <i class="fas fa-leaf me-2"></i>Flore
+                </button>
+                <button class="filter-btn" data-filter="activites">
+                    <i class="fas fa-users me-2"></i>Activités
+                </button>
+            </div>
+        </section>
+
+        <!-- Grille Masonry -->
+        <section class="gallery-grid">
+            <div class="container">
+                <div class="masonry-grid" id="masonry-gallery">
+                    <!-- Images seront ajoutées dynamiquement -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistiques -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-3 col-6">
+                        <div class="stat-item">
+                            <div class="stat-number" id="totalPhotos">150+</div>
+                            <div class="stat-label">Photos</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="stat-item">
+                            <div class="stat-number" id="totalCategories">4</div>
+                            <div class="stat-label">Catégories</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="stat-item">
+                            <div class="stat-number" id="totalViews">25K+</div>
+                            <div class="stat-label">Vues</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="stat-item">
+                            <div class="stat-number" id="yearsExperience">3+</div>
+                            <div class="stat-label">Ans d'archives</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modal -->
+        <div class="modal fade gallery-modal" id="galleryModal" tabindex="-1">
+            <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalImageTitle">Titre de l'image</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <button class="modal-nav-btn prev" onclick="navImage(-1)">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="modal-nav-btn next" onclick="navImage(1)">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <img id="modalImage" src="" alt="" class="gallery-modal-img">
+                        <div class="modal-zoom-controls">
+                            <button class="modal-zoom-btn" onclick="zoomModal(1.2)">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                            <button class="modal-zoom-btn" onclick="zoomModal(1)">
+                                <i class="fas fa-search-minus"></i>
+                            </button>
+                            <button class="modal-zoom-btn" onclick="resetModalZoom()">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                        <div class="modal-counter">
+                            <span id="modalCurrent">1</span> / <span id="modalTotal">150</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Éléments flottants -->
+        <div class="floating-elements">
+            <div class="floating-element" style="width: 100px; height: 100px; top: 10%; left: 5%; animation-delay: 0s;">
+            </div>
+            <div class="floating-element"
+                style="width: 150px; height: 150px; top: 60%; right: 10%; animation-delay: 2s;"></div>
+            <div class="floating-element"
+                style="width: 80px; height: 80px; bottom: 20%; left: 20%; animation-delay: 4s;"></div>
+        </div>
+
+
+    </body>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-logo">
+                        <img src="img/logo.png" alt="Logo Lac du Technopole">
+                    </div>
+                    La Réserve Naturelle Urbaine de la Grande Niaye de Pikine et Dépendances est un site protégé de 650
+                    hectares abritant une biodiversité exceptionnelle en plein cœur de Dakar.
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <div class="footer-links">
+                        <h5>Découverte</h5>
+                        <ul>
+                            <li><a href="#">Présentation</a></li>
+                            <li><a href="#">Géographie</a></li>
+                            <li><a href="#">Historique</a></li>
+                            <li><a href="#">Gestion</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <div class="footer-links">
+                        <h5>Biodiversité</h5>
+                        <ul>
+                            <li><a href="#">Oiseaux</a></li>
+                            <li><a href="#">Plantes</a></li>
+                            <li><a href="#">Espèces protégées</a></li>
+                            <li><a href="#">Écosystèmes</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <div class="footer-links">
+                        <h5>Visiteurs</h5>
+                        <ul>
+                            <li><a href="#">Horaires</a></li>
+                            <li><a href="#">Tarifs</a></li>
+                            <li><a href="#">Accès</a></li>
+                            <li><a href="#">Règlement</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 mb-4">
+                    <div class="footer-links">
+                        <h5>Ressources</h5>
+                        <ul>
+                            <li><a href="#">Actualités</a></li>
+                            <li><a href="#">Médias</a></li>
+                            <li><a href="#">Documents</a></li>
+                            <li><a href="#">Liens utiles</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright text-center">
+                <p class="mb-0">&copy; 2025 Réserve Naturelle du Lac du Technopole - Tous droits réservés | <a
+                        href="#">Mentions légales</a> | <a href="#">Politique de confidentialité</a></p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Données des images
+        const galleryData = [
+            // Paysages
+            { src: 'img/lace.jpg', category: 'paysage', title: 'Panorama du Lac', description: 'La nature et la ville tissent une harmonie secrète' },
+            { src: 'img/coucher.jpg', category: 'paysage', title: 'Crépuscule Doré', description: 'La nature et la ville tissent une harmonie secrète' },
+            { src: 'img/paysage.jpg', category: 'paysage', title: 'Horizon Urbain', description: 'La nature et la ville tissent une harmonie secrète' },
+            { src: 'img/galeri (2).jpg', category: 'paysage', title: 'Horizon Urbain', description: 'La nature et la ville tissent une harmonie secrète' },
+            { src: 'img/galeri (9).jpg', category: 'paysage', title: 'Horizon Urbain', description: 'La nature et la ville tissent une harmonie secrète' },
+            { src: 'img/galeri (8).jpg', category: 'paysage', title: 'Horizon Urbain', description: 'La nature et la ville tissent une harmonie secrète' },
+            { src: 'img/galeri (10).jpg', category: 'paysage', title: 'Horizon Urbain', description: 'La nature et la ville tissent une harmonie secrète' },
+            { src: 'img/galeri (7).jpg', category: 'paysage', title: 'Horizon Urbain', description: 'La nature et la ville tissent une harmonie secrète' },
+
+
+
+            // Faune
+            { src: 'img/migr.jpg', category: 'faune', title: 'Oiseaux Migrateurs', description: 'Joyaux vivants qui animent la surface des eaux' },
+            { src: 'img/oiseaux.jpg', category: 'faune', title: 'Ballet Aérien', description: 'Joyaux vivants qui animent la surface des eaux' },
+            { src: 'img/faune1.jpg', category: 'faune', title: 'Hérons Majestueux', description: 'Joyaux vivants qui animent la surface des eaux' },
+            { src: 'img/faune2.jpg', category: 'faune', title: 'Ballet Aérien', description: 'Joyaux vivants qui animent la surface des eaux' },
+            { src: 'img/faun3.jpg', category: 'faune', title: 'Ballet Aérien', description: 'Joyaux vivants qui animent la surface des eaux' },
+            { src: 'img/faune4.jpg', category: 'faune', title: 'Ballet Aérien', description: 'Joyaux vivants qui animent la surface des eaux' },
+            { src: 'img/crapaud.jpg', category: 'faune', title: 'Ballet Aérien', description: 'Joyaux vivants qui animent la surface des eaux' },
+            { src: 'img/rongeurs.jpg', category: 'faune', title: 'Ballet Aérien', description: 'Joyaux vivants qui animent la surface des eaux' },
+
+            // Flore
+            { src: 'img/plaq.jpg', category: 'flore', title: 'Jardin Aquatique', description: 'Racines et feuillages, gardiens silencieux de la biodiversité' },
+            { src: 'img/plante.webp', category: 'flore', title: 'Écosystème Riche', description: 'Racines et feuillages, gardiens silencieux de la biodiversité' },
+            { src: 'img/flore1.jpg', category: 'flore', title: 'Jardin Aquatique', description: 'Racines et feuillages, gardiens silencieux de la biodiversité' },
+            { src: 'img/flore3.webp', category: 'flore', title: 'Écosystème Riche', description: 'Racines et feuillages, gardiens silencieux de la biodiversité' },
+            { src: 'img/floriculture.jpg', category: 'flore', title: 'Jardin Aquatique', description: 'Racines et feuillages, gardiens silencieux de la biodiversité' },
+            { src: 'img/flore4.jpg', category: 'flore', title: 'Écosystème Riche', description: 'Racines et feuillages, gardiens silencieux de la biodiversité' },
+            { src: 'img/flore5.jpg', category: 'flore', title: 'Jardin Aquatique', description: 'Racines et feuillages, gardiens silencieux de la biodiversité' },
+            { src: 'img/flore6.jpg', category: 'flore', title: 'Écosystème Riche', description: 'Racines et feuillages, gardiens silencieux de la biodiversité' },
+
+            // Activités
+            { src: 'img/visitt.jpg', category: 'activites', title: 'Visite Guidée', description: 'Des mains qui apprennent à protéger ce qu\'elles découvrent' },
+            { src: 'img/act1.jpg', category: 'activites', title: 'Visite Guidée', description: 'Des mains qui apprennent à protéger ce qu\'elles découvrent' },
+            { src: 'img/act2.jpg', category: 'activites', title: 'Visite Guidée', description: 'Des mains qui apprennent à protéger ce qu\'elles découvrent' },
+            { src: 'img/act3.jpg', category: 'activites', title: 'Visite Guidée', description: 'Des mains qui apprennent à protéger ce qu\'elles découvrent' },
+            { src: 'img/act4.jpg', category: 'activites', title: 'Visite Guidée', description: 'Des mains qui apprennent à protéger ce qu\'elles découvrent' },
+            { src: 'img/act5.jpg', category: 'activites', title: 'Visite Guidée', description: 'Des mains qui apprennent à protéger ce qu\'elles découvrent' },
+            { src: 'img/nature.jpg', category: 'activites', title: 'Visite Guidée', description: 'Des mains qui apprennent à protéger ce qu\'elles découvrent' },
+            { src: 'img/pedag.jpg', category: 'activites', title: 'Atelier Nature', description: 'Des mains qui apprennent à protéger ce qu\'elles découvrent' },
+
+            // Ajoutez plus d'images ici...
+        ];
+
+        let currentImageIndex = 0;
+        let isModalZoomed = false;
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function () {
+            initGallery();
+            createFloatingElements();
+        });
+
+        function initGallery() {
+            const galleryContainer = document.getElementById('masonry-gallery');
+            galleryData.forEach((item, index) => {
+                const galleryItem = createGalleryItem(item, index);
+                galleryContainer.appendChild(galleryItem);
+            });
+
+            // Filtrage
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const filter = this.getAttribute('data-filter');
+                    filterGallery(filter);
+
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Modal events
+            const modal = new bootstrap.Modal(document.getElementById('galleryModal'));
+            document.addEventListener('keydown', (e) => {
+                if (document.getElementById('galleryModal').classList.contains('show')) {
+                    if (e.key === 'ArrowLeft') navImage(-1);
+                    else if (e.key === 'ArrowRight') navImage(1);
+                    else if (e.key === 'Escape') modal.hide();
+                }
+            });
+        }
+
+        function createGalleryItem(item, index) {
+            const div = document.createElement('div');
+            div.className = 'gallery-item';
+            div.setAttribute('data-category', item.category);
+            div.setAttribute('data-index', index);
+
+            div.innerHTML = `
+                <img src="${item.src}" alt="${item.title}" class="gallery-img">
+                <div class="gallery-overlay">
+                    <span class="gallery-category">${item.category}</span>
+                    <h3 class="gallery-title">${item.title}</h3>
+                    <p class="gallery-description">${item.description}</p>
+                </div>
+            `;
+
+            div.addEventListener('click', () => openModal(index));
+            return div;
+        }
+
+        function filterGallery(filter) {
+            const items = document.querySelectorAll('.gallery-item');
+            items.forEach(item => {
+                if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function openModal(index) {
+            currentImageIndex = index;
+            updateModal();
+            new bootstrap.Modal(document.getElementById('galleryModal')).show();
+        }
+
+        function navImage(direction) {
+            currentImageIndex = (currentImageIndex + direction + galleryData.length) % galleryData.length;
+            updateModal();
+        }
+
+        function updateModal() {
+            const item = galleryData[currentImageIndex];
+            document.getElementById('modalImage').src = item.src;
+            document.getElementById('modalImageTitle').textContent = item.title;
+            document.getElementById('modalCurrent').textContent = currentImageIndex + 1;
+            document.getElementById('modalTotal').textContent = galleryData.length;
+            resetModalZoom();
+        }
+
+        function zoomModal(scale) {
+            const img = document.getElementById('modalImage');
+            img.style.transform = `scale(${scale})`;
+            img.style.cursor = scale > 1 ? 'grab' : 'zoom-in';
+            isModalZoomed = scale > 1;
+        }
+
+        function resetModalZoom() {
+            zoomModal(1);
+        }
+
+        function createFloatingElements() {
+            const container = document.querySelector('.floating-elements');
+            for (let i = 0; i < 8; i++) {
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                element.style.cssText = `
+                    width: ${Math.random() * 100 + 50}px;
+                    height: ${Math.random() * 100 + 50}px;
+                    top: ${Math.random() * 100}%;
+                    left: ${Math.random() * 100}%;
+                    animation-delay: ${Math.random() * 10}s;
+                    animation-duration: ${Math.random() * 10 + 10}s;
+                `;
+                container.appendChild(element);
+            }
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Animations au scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        });
+
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            observer.observe(item);
+        });
+    </script>
+</body>
+
+</html>

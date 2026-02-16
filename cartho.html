@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartothèque - Lac du Technopole</title>
+    <meta name="description"
+        content="Cartothèque de la réserve naturelle du Lac du Technopole à Dakar - Cartes géographiques et documents">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Open+Sans:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2a6b3f;
+            --secondary-color: #4a8c5e;
+            --accent-color: #f8b400;
+            --light-color: #f5f9f6;
+            --dark-color: #1a2e22;
+            --text-color: #333;
+            --text-light: #777;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            margin-left: -65px;
+        }
+
+        .navbar-brand img {
+            height: 100px;
+            width: 100px;
+        }
+
+        .navbar {
+            padding: 3px 0;
+        }
+
+        .nav-link {
+            color: var(--dark-color);
+            font-weight: 700;
+            margin: 0 10px;
+            position: relative;
+            padding-left: 6px;
+            margin-right: 4px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-color);
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover:after,
+        .nav-link.active:after {
+            width: 100%;
+        }
+
+        .logo-img {
+            height: 80px;
+            width: auto;
+        }
+
+        .nav-main-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #2a6b3f;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            position: relative;
+            display: inline-block;
+            line-height: 1.1;
+        }
+
+        .nav-main-title:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 100%;
+            height: 2px;
+            background-color: #f8b400;
+            transform: scaleX(0.8);
+            transform-origin: left center;
+            transition: transform 0.3s ease;
+        }
+
+        /* Barre de recherche navbar */
+        .nav-search {
+            margin-left: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box {
+            width: 180px;
+            transition: width 0.3s;
+        }
+
+        .search-box:focus-within {
+            width: 220px;
+        }
+
+        .search-box .form-control {
+            border-radius: 20px 0 0 20px;
+            border-right: none;
+            height: 36px;
+            font-size: 0.9rem;
+        }
+
+        .search-box .btn-search {
+            border-radius: 0 20px 20px 0;
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            padding: 0 12px;
+            height: 36px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3)), url('img/ZONE.png') no-repeat center center;
+            background-size: cover;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+            text-align: center;
+            color: var(--primary-color);
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--accent-color);
+            margin: 15px auto;
+        }
+
+        /* Cartes */
+        .card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-img-top {
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .card:hover .card-img-top {
+            transform: scale(1.05);
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .card-title {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* Filtres */
+        .category-nav {
+            background: var(--light-color);
+            padding: 20px 0;
+            position: sticky;
+            top: 85px;
+            z-index: 999;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-btn {
+            background: white;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 30px;
+            padding: 10px 25px;
+            margin: 0 5px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(42, 107, 63, 0.3);
+        }
+
+        /* Modal pour l'agrandissement des images */
+        .modal-image {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 60px 0 0;
+        }
+
+        .footer-logo img {
+            height: 70px;
+            margin-bottom: 20px;
+            background-color: transparent !important;
+        }
+
+        .footer-links h5 {
+            color: white;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-links h5:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent-color);
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            text-decoration: none;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: var(--accent-color);
+            color: var(--dark-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .category-btn {
+                margin: 5px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                height: 40vh;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                height: 35vh;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .navbar-brand img {
+                height: 50px;
+            }
+
+            .nav-main-title {
+                font-size: 1.1rem;
+            }
+
+            .category-btn {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light">
+                <a class="navbar-brand" href="#">
+                    <div class="d-flex align-items-center">
+                        <img src="img/logo.png" alt="Logo Lac du Technopole" class="logo-img">
+                        <div class="nav-brand-text">
+                            <div class="nav-main-title">LAC DU TECHNOPOLE</div>
+                            <div class="nav-subtitle">DAKAR</div>
+                        </div>
+                    </div>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="dep.html">Accueil</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="decouverte.html#herodec" id="navbarDropdown1"
+                                role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Découverte
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown1">
+                                <li><a class="dropdown-item" href="dep.html#presentation">Présentation</a></li>
+                                <li><a class="dropdown-item" href="decouverte.html#situation-geographique">Situation
+                                        géographique</a></li>
+                                <li><a class="dropdown-item" href="decouverte.html#historique">Historique</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown2" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Biodiversité
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown2">
+                                <li><a class="dropdown-item" href="faune.html">Faune</a></li>
+                                <li><a class="dropdown-item" href="flore.html">Flore</a></li>
+                                <li><a class="dropdown-item" href="especeprotege.html">Espèces protégées</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="actualite.html">Actualités</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="dep.html#contact">Contact</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="carto.html">Cartothèque</a>
+                        </li>
+                        <li class="nav-item nav-search">
+                            <form class="d-flex">
+                                <div class="input-group search-box">
+                                    <input type="text" class="form-control" placeholder="Recherche...">
+                                    <button class="btn btn-search" type="submit">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Cartothèque</h1>
+                <p>Découvrez notre collection de cartes géographiques et documents de la réserve</p>
+            </div>
+        </div>
+    </section>
+
+
+    </section>
+
+    <!-- Cartes Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Collection de Cartes</h2>
+            
+            <div class="row">
+                <!-- Carte 1 -->
+                <div class="col-lg-4 col-md-6 mb-4" data-category="occupation">
+                    <div class="card">
+                        <img src="img/ocsol_2010.png" class="card-img-top" alt="Occupation du sol 2010">
+                        <div class="card-body">
+                            <div class="card-icon">
+                                <i class="fas fa-map"></i>
+                            </div>
+                            <h5 class="card-title">Occupation du sol 2010</h5>
+                            <p class="card-text">Cartographie de l'occupation du sol du Technopole en 2010</p>
+                            <ul class="list-group list-group-flush mb-3">
+                                <li class="list-group-item"><strong>Échelle:</strong> 1:10 000</li>
+                                <li class="list-group-item"><strong>Année:</strong> 2010</li>
+                                <li class="list-group-item"><strong>Format:</strong> PNG</li>
+                            </ul>
+                            <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#modalCarte1">
+                                <i class="fas fa-expand me-2"></i>Agrandir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carte 2 -->
+                <div class="col-lg-4 col-md-6 mb-4" data-category="occupation">
+                    <div class="card">
+                        <img src="img/ocsol_2023.png" class="card-img-top" alt="Occupation du sol 2023">
+                        <div class="card-body">
+                            <div class="card-icon">
+                                <i class="fas fa-map-marked-alt"></i>
+                            </div>
+                            <h5 class="card-title">Occupation du sol 2023</h5>
+                            <p class="card-text">Cartographie de l'occupation du sol du Technopole en 2023</p>
+                            <ul class="list-group list-group-flush mb-3">
+                                <li class="list-group-item"><strong>Échelle:</strong> 1:5 000</li>
+                                <li class="list-group-item"><strong>Année:</strong> 2023</li>
+                                <li class="list-group-item"><strong>Format:</strong> PNG</li>
+                            </ul>
+                            <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#modalCarte2">
+                                <i class="fas fa-expand me-2"></i>Agrandir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carte 3 -->
+                <div class="col-lg-4 col-md-6 mb-4" data-category="analyse">
+                    <div class="card">
+                        <img src="img/CLAS (1).png" class="card-img-top" alt="Analyse distance aux routes">
+                        <div class="card-body">
+                            <div class="card-icon">
+                                <i class="fas fa-road"></i>
+                            </div>
+                            <h5 class="card-title">Distance aux routes </h5>
+                            <p class="card-text">Analyse de la distribution des distances par rapport au réseau routier par période</p>
+                            <ul class="list-group list-group-flush mb-3">
+                                <li class="list-group-item"><strong>Échelle:</strong> 1:5 000</li>
+                                <li class="list-group-item"><strong>Année:</strong> 1984...2023</li>
+                                <li class="list-group-item"><strong>Format:</strong> PNG</li>
+                            </ul>
+                            <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#modalCarte3">
+                                <i class="fas fa-expand me-2"></i>Agrandir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carte 4 -->
+                <div class="col-lg-4 col-md-6 mb-4" data-category="evolution">
+                    <div class="card">
+                        <img src="img/CLAS (2).png" class="card-img-top" alt="Changement période 1">
+                        <div class="card-body">
+                            <div class="card-icon">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <h5 class="card-title">Changement d'occupation du sol</h5>
+                            <p class="card-text">Analyse des changements d'occupation du sol par periode</p>
+                            <ul class="list-group list-group-flush mb-3">
+                                <li class="list-group-item"><strong>Échelle:</strong> 1:10 000</li>
+                                <li class="list-group-item"><strong>Période:</strong> 1984...2023</li>
+                                <li class="list-group-item"><strong>Format:</strong> PNG</li>
+                            </ul>
+                            <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#modalCarte4">
+                                <i class="fas fa-expand me-2"></i>Agrandir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carte 5 -->
+                <div class="col-lg-4 col-md-6 mb-4" data-category="evolution">
+                    <div class="card">
+                        <img src="img/CLAS (3).png" class="card-img-top" alt="Évolution occupation du sol">
+                        <div class="card-body">
+                            <div class="card-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h5 class="card-title">Évolution de l'occupation du sol</h5>
+                            <p class="card-text">Évolution de l'occupation du sol par periode montrant les changements significatifs</p>
+                            <ul class="list-group list-group-flush mb-3">
+                                <li class="list-group-item"><strong>Résolution:</strong> 5m</li>
+                                <li class="list-group-item"><strong>Période:</strong> 1984...2023</li>
+                                <li class="list-group-item"><strong>Format:</strong> PNG</li>
+                            </ul>
+                            <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#modalCarte5">
+                                <i class="fas fa-expand me-2"></i>Agrandir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carte 6 -->
+                <div class="col-lg-4 col-md-6 mb-4" data-category="topographie">
+                    <div class="card">
+                        <img src="img/mnt-dk.png" class="card-img-top" alt="Modèle Numérique de Terrain">
+                        <div class="card-body">
+                            <div class="card-icon">
+                                <i class="fas fa-mountain"></i>
+                            </div>
+                            <h5 class="card-title">MNT - Région Dakar</h5>
+                            <p class="card-text">Modèle Numérique de Terrain de la région de Dakar montrant le relief et l'altimétrie</p>
+                            <ul class="list-group list-group-flush mb-3">
+                                <li class="list-group-item"><strong>Échelle:</strong> 1:5 000</li>
+                                <li class="list-group-item"><strong>Année:</strong> 2025</li>
+                                <li class="list-group-item"><strong>Format:</strong> PNG</li>
+                            </ul>
+                            <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#modalCarte6">
+                                <i class="fas fa-expand me-2"></i>Agrandir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals pour l'agrandissement des images -->
+    <!-- Modal Carte 1 -->
+    <div class="modal fade" id="modalCarte1" tabindex="-1" aria-labelledby="modalCarte1Label" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalCarte1Label">Occupation du sol 2010 - Lac du Technopole</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img src="img/ocsol_2010.png" class="modal-image" alt="Occupation du sol 2010 agrandie">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                    <a href="img/ocsol_2010.png" download="Occupation_sol_2010_Lac_Technopole.png" class="btn btn-primary">
+                        <i class="fas fa-download me-2"></i>Télécharger
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Carte 2 -->
+    <div class="modal fade" id="modalCarte2" tabindex="-1" aria-labelledby="modalCarte2Label" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalCarte2Label">Occupation du sol 2023 - Lac du Technopole</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img src="img/ocsol_2023.png" class="modal-image" alt="Occupation du sol 2023 agrandie">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                    <a href="img/ocsol_2023.png" download="Occupation_sol_2023_Lac_Technopole.png" class="btn btn-primary">
+                        <i class="fas fa-download me-2"></i>Télécharger
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Carte 3 -->
+    <div class="modal fade" id="modalCarte3" tabindex="-1" aria-labelledby="modalCarte3Label" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalCarte3Label">Distance aux routes 2010 - Lac du Technopole</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img src="img/CLAS (1).png" class="modal-image" alt="Distance aux routes 2010 agrandie">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                    <a href="img/CLAS (1).png" download="Distance_routes_2010_Lac_Technopole.png" class="btn btn-primary">
+                        <i class="fas fa-download me-2"></i>Télécharger
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Carte 4 -->
+    <div class="modal fade" id="modalCarte4" tabindex="-1" aria-labelledby="modalCarte4Label" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalCarte4Label">Changement 2010-2023 - Lac du Technopole</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img src="img/CLAS (2).png" class="modal-image" alt="Changement 2010-2023 agrandie">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                    <a href="img/CLAS (2).png" download="Changement_2010-2023_Lac_Technopole.png" class="btn btn-primary">
+                        <i class="fas fa-download me-2"></i>Télécharger
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Carte 5 -->
+    <div class="modal fade" id="modalCarte5" tabindex="-1" aria-labelledby="modalCarte5Label" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalCarte5Label">Évolution 2010-2023 - Lac du Technopole</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img src="img/CLAS (3).png" class="modal-image" alt="Évolution 2010-2023 agrandie">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                    <a href="img/CLAS (3).png" download="Evolution_2010-2023_Lac_Technopole.png" class="btn btn-primary">
+                        <i class="fas fa-download me-2"></i>Télécharger
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Carte 6 -->
+    <div class="modal fade" id="modalCarte6" tabindex="-1" aria-labelledby="modalCarte6Label" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalCarte6Label">MNT - Région Dakar</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img src="img/mnt-dk.png" class="modal-image" alt="MNT Région Dakar agrandie">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                    <a href="img/mnt-dk.png" download="MNT_Dakar_Lac_Technopole.png" class="btn btn-primary">
+                        <i class="fas fa-download me-2"></i>Télécharger
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-logo">
+                        <img src="img/logo.png" alt="Logo Lac du Technopole">
+                    </div>
+                    <p>La Réserve Naturelle du Lac du Technopole est un site protégé abritant une biodiversité exceptionnelle en plein cœur de Dakar.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <div class="footer-links">
+                        <h5>Découverte</h5>
+                        <ul>
+                            <li><a href="dep.html">Accueil</a></li>
+                            <li><a href="decouverte.html">Présentation</a></li>
+                            <li><a href="decouverte.html#situation-geographique">Géographie</a></li>
+                            <li><a href="decouverte.html#historique">Historique</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <div class="footer-links">
+                        <h5>Biodiversité</h5>
+                        <ul>
+                            <li><a href="faune.html">Faune</a></li>
+                            <li><a href="flore.html">Flore</a></li>
+                            <li><a href="especeprotege.html">Espèces protégées</a></li>
+                            <li><a href="#">Écosystèmes</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <div class="footer-links">
+                        <h5>Ressources</h5>
+                        <ul>
+                            <li><a href="actualite.html">Actualités</a></li>
+                            <li><a href="carto.html">Cartothèque</a></li>
+                            <li><a href="#">Documents</a></li>
+                            <li><a href="#">Liens utiles</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 mb-4">
+                    <div class="footer-links">
+                        <h5>Contact</h5>
+                        <ul>
+                            <li><a href="dep.html#contact">Nous contacter</a></li>
+                            <li><a href="#">Plan d'accès</a></li>
+                            <li><a href="#">Mentions légales</a></li>
+                            <li><a href="#">Accessibilité</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright text-center">
+                <p class="mb-0">&copy; 2025 Réserve Naturelle du Lac du Technopole - Tous droits réservés | <a href="#">Mentions légales</a> | <a href="#">Politique de confidentialité</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Filtrage des cartes
+        document.addEventListener('DOMContentLoaded', function () {
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            const mapCards = document.querySelectorAll('[data-category]');
+
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const category = this.getAttribute('data-category');
+
+                    // Mettre à jour les boutons actifs
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+
+                    // Filtrer les cartes
+                    mapCards.forEach(card => {
+                        if (category === 'tous' || card.getAttribute('data-category') === category) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faune - RNUGNPD</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2a6b3f;
+            --secondary-color: #4a8c5e;
+            --accent-color: #f8b400;
+            --light-color: #f5f9f6;
+            --dark-color: #1a2e22;
+            --text-color: #333;
+            --text-light: #777;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            margin-left: -65px;
+        }
+
+
+        .navbar-brand img {
+            height: 100px;
+            /* Augmenté de 60px à 100px */
+            width: 100px;
+            /* Ajouté pour correspondre à la hauteur */
+        }
+
+        .navbar {
+
+            padding: 3px 0;
+            /* Augmenté de 15px à 25px */
+        }
+
+        .nav-link {
+            color: var(--dark-color);
+            font-weight: 700;
+            margin: 0 10px;
+            position: relative;
+            padding-left: 6px;
+            margin-right: 4px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-color);
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover:after,
+        .nav-link.active:after {
+            width: 100%;
+        }
+
+        /* Style pour le logo */
+        .logo-img {
+            height: 80px;
+            width: auto;
+        }
+
+
+
+        .nav-main-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #2a6b3f;
+            /* Couleur verte comme dans votre thème */
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            position: relative;
+            display: inline-block;
+            line-height: 1.1;
+        }
+
+        .nav-main-title:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 100%;
+            height: 2px;
+            background-color: #f8b400;
+            /* Couleur accent comme dans votre thème */
+            transform: scaleX(0.8);
+            transform-origin: left center;
+            transition: transform 0.3s ease;
+        }
+
+
+        /* Barre de recherche navbar */
+        .nav-search {
+            margin-left: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box {
+            width: 180px;
+            transition: width 0.3s;
+        }
+
+        .search-box:focus-within {
+            width: 220px;
+        }
+
+        .search-box .form-control {
+            border-radius: 20px 0 0 20px;
+            border-right: none;
+            height: 36px;
+            font-size: 0.9rem;
+        }
+
+        .search-box .btn-search {
+            border-radius: 0 20px 20px 0;
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            padding: 0 12px;
+            height: 36px;
+        }
+
+        /* Version mobile */
+        @media (max-width: 992px) {
+            .nav-search {
+                margin: 10px 0 0 0;
+                width: 100%;
+            }
+
+            .search-box {
+                width: 100% !important;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)), url('img/faune.jpg') no-repeat center center;
+            background-size: cover;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* ...existing code... */
+        .hero h1 {
+            font-size: 2rem;
+            margin-bottom: 14px;
+            font-weight: 700;
+            text-shadow:
+                0 0 12px #2a6b3f,
+                /* Vert brillant */
+                2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1rem;
+            margin-bottom: 18px;
+            text-shadow:
+                0 0 8px #2a6b3f,
+                /* Vert brillant */
+                1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        /* ...existing code... */
+
+        .btn-primary {
+            background-color: #0077b6;
+            /* Bleu similaire au logo */
+            border-color: #0077b6;
+            padding: 12px 30px;
+            /* Légèrement plus grand */
+            border-radius: 30px;
+            font-weight: 600;
+            /* Plus gras */
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+            /* Espacement des lettres */
+        }
+
+        .btn-primary:hover {
+            background-color: #4a8c5e;
+            /* Vert légèrement plus foncé au survol */
+            border-color: #4a8c5e;
+            transform: translateY(-3px);
+            /* Effet de levée plus prononcé */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            /* Ombre au survol */
+        }
+
+        .section-title {
+            position: relative;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--accent-color);
+            margin: 15px auto;
+        }
+
+        /* Cards */
+        .species-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            height: 100%;
+        }
+
+        .species-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .species-card img {
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .species-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .card-title {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .species-scientific {
+            font-style: italic;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .badge-primary {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Sections principales */
+        .species-section {
+            padding: 40px 0;
+            margin: 0;
+        }
+
+        .tab-content {
+            margin: 0;
+            padding: 0;
+        }
+
+        .tab-pane {
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 60px 0 0;
+            margin-top: 0;
+        }
+
+        .footer-logo img {
+            height: 70px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links h5 {
+            color: white;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-links h5:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent-color);
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            text-decoration: none;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: var(--accent-color);
+            color: var(--dark-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light">
+                <a class="navbar-brand" href="#">
+                    <div class="d-flex align-items-center">
+                        <img src="img/logo.png" alt="Logo Lac du Technopole" class="logo-img">
+                        <div class="nav-brand-text">
+                            <div class="nav-main-title">LAC DU TECHNOPOLE</div>
+                            <div class="nav-subtitle">DAKAR</div>
+                        </div>
+                    </div>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="dep.html">Accueil</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="decouverte.html#herodec" id="navbarDropdown1"
+                                role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Découverte
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown1">
+                                <li><a class="dropdown-item" href="decouverte.html#presentation">Présentation</a></li>
+                                <li><a class="dropdown-item" href="decouverte.html#situation-geographique">Situation
+                                        géographique</a></li>
+                                <li><a class="dropdown-item" href="decouverte.html#historique">Historique</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown2" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Biodiversité
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown2">
+                                <li><a class="dropdown-item" href="faune.html">Faune</a></li>
+                                <li><a class="dropdown-item" href="flore.html">Flore</a></li>
+                                <li><a class="dropdown-item" href="especeprotege.html">Espèces protégées</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="actualite.html">Actualités</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="dep.html#contact">Contact</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="carto.html">Cartothèque</a>
+                        </li>
+                        <li class="nav-item nav-search">
+                            <form class="d-flex">
+                                <div class="input-group search-box">
+                                    <input type="text" class="form-control" placeholder="Recherche...">
+                                    <button class="btn btn-search" type="submit">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Faune de la RNUGNPD</h1>
+                <p>Découvrez la riche biodiversité animale de notre réserve naturelle urbaine</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <section class="species-nav">
+        <div class="container">
+            <ul class="nav nav-tabs justify-content-center" id="speciesTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="oiseaux-tab" data-bs-toggle="tab" data-bs-target="#oiseaux"
+                        type="button" role="tab" aria-controls="oiseaux" aria-selected="true">
+                        <i class="fas fa-dove me-2"></i>Oiseaux
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="poissons-tab" data-bs-toggle="tab" data-bs-target="#poissons"
+                        type="button" role="tab" aria-controls="poissons" aria-selected="false">
+                        <i class="fas fa-fish me-2"></i>Poissons
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="reptiles-tab" data-bs-toggle="tab" data-bs-target="#reptiles"
+                        type="button" role="tab" aria-controls="reptiles" aria-selected="false">
+                        <i class="fas fa-dragon me-2"></i>Reptiles
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="mammiferes-tab" data-bs-toggle="tab" data-bs-target="#mammiferes"
+                        type="button" role="tab" aria-controls="mammiferes" aria-selected="false">
+                        <i class="fas fa-paw me-2"></i>Mammifères
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="amphibiens-tab" data-bs-toggle="tab" data-bs-target="#amphibiens"
+                        type="button" role="tab" aria-controls="amphibiens" aria-selected="false">
+                        <i class="fas fa-frog me-2"></i>Amphibiens
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-3 col-6">
+                    <div class="stat-box">
+                        <div class="stat-number">239</div>
+                        <p>Espèces d'oiseaux</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-box">
+                        <div class="stat-number">2</div>
+                        <p>Espèces de poissons</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-box">
+                        <div class="stat-number">4+</div>
+                        <p>Espèces de reptiles</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-box">
+                        <div class="stat-number">3+</div>
+                        <p>Espèces de mammifères</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Sections -->
+    <div class="tab-content" id="speciesTabsContent">
+        <!-- Oiseaux Section -->
+        <div class="tab-pane fade show active" id="oiseaux" role="tabpanel" aria-labelledby="oiseaux-tab">
+            <section class="species-section">
+                <div class="container">
+                    <h2 class="section-title">Espèces d'oiseaux présentes de la RNUGNPD</h2>
+                    <p class="text-center mb-5">La réserve abrite 239 espèces d'oiseaux, dont de nombreux migrateurs
+                        entre l'Europe et l'Afrique</p>
+
+                    <div class="row">
+                        <!-- Espèce 1 -->
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="card species-card">
+                                <img src="img/Pelican gris.jpg" class="card-img-top" alt="Pélican gris">
+                                <div class="card-body">
+                                    <h5 class="card-title">Pélican gris</h5>
+                                    <span class="species-scientific">Pelecanus rufescens</span>
+                                    <p class="card-text">Grand oiseau aquatique caractérisé par son long bec
+                                        muni d'une poche
+                                        extensible.</p>
+                                    <span class="badge badge-primary">Résident</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Espèce 2 -->
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="card species-card">
+                                <img src="img/grand-cormoran.png" class="card-img-top" alt="Grand Cormoran">
+                                <div class="card-body">
+                                    <h5 class="card-title">Grand Cormoran</h5>
+                                    <span class="species-scientific">Phalacrocorax carbo</span>
+                                    <p class="card-text">Oiseau piscivore au plumage sombre, souvent observé
+                                        avec les ailes
+                                        étendues pour sécher.</p>
+                                    <span class="badge badge-primary">Migrateur</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Espèce 3 -->
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="card species-card">
+                                <img src="img/cormoran-africain.jpg" class="card-img-top" alt="Cormoran africain">
+                                <div class="card-body">
+                                    <h5 class="card-title">Cormoran africain</h5>
+                                    <span class="species-scientific">Phalacrocorax africanus</span>
+                                    <p class="card-text">Plus petit que le grand cormoran, avec un bec plus fin
+                                        et une
+                                        silhouette plus élancée.</p>
+                                    <span class="badge badge-primary">Résident</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Espèce 4 -->
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="card species-card">
+                                <img src="img/grande-aigrette.jpg" class="card-img-top" alt="Grande Aigrette">
+                                <div class="card-body">
+                                    <h5 class="card-title">Grande Aigrette</h5>
+                                    <span class="species-scientific">Casmerodius albus</span>
+                                    <p class="card-text">Héron de grande taille, entièrement blanc, avec un long
+                                        cou et un long
+                                        bec jaune.</p>
+                                    <span class="badge badge-primary">Migrateur</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Espèce 5 -->
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="card species-card">
+                                <img src="img/crabier-chevelu.jpg" class="card-img-top" alt="Crabier chevelu">
+                                <div class="card-body">
+                                    <h5 class="card-title">Crabier chevelu</h5>
+                                    <span class="species-scientific">Ardeola ralloides</span>
+                                    <p class="card-text">Petit héron au plumage clair avec des plumes longues
+                                        sur la nuque en
+                                        période nuptiale.</p>
+                                    <span class="badge badge-primary">Migrateur</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Espèce 6 -->
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="card species-card">
+                                <img src="img/heron-gardeboeuf.jpg" class="card-img-top" alt="Héron gardeboeuf">
+                                <div class="card-body">
+                                    <h5 class="card-title">Héron gardeboeuf</h5>
+                                    <span class="species-scientific">Bubulcus ibis</span>
+                                    <p class="card-text">Petit héron blanc souvent associé au bétail, qu'il
+                                        débarrasse des
+                                        insectes.</p>
+                                    <span class="badge badge-primary">Résident</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Espèce 7 -->
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="card species-card">
+                                <img src="img/ibis-sacre.jpg" class="card-img-top" alt="Ibis sacré">
+                                <div class="card-body">
+                                    <h5 class="card-title">Ibis sacré</h5>
+                                    <span class="species-scientific">Threskiornis aethiopicus</span>
+                                    <p class="card-text">Oiseau au plumage blanc avec la tête et le cou noirs
+                                        dépourvus de
+                                        plumes.</p>
+                                    <span class="badge badge-primary">Résident</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Espèce 8 -->
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="card species-card">
+                                <img src="img/dendrocygne-veuf.jpg" class="card-img-top" alt="Dendrocygne veuf">
+                                <div class="card-body">
+                                    <h5 class="card-title">Dendrocygne veuf</h5>
+                                    <span class="species-scientific">Dendrocygna viduata</span>
+                                    <p class="card-text">Canard arboricole au plumage contrasté avec la tête
+                                        blanche et le corps
+                                        sombre.</p>
+                                    <span class="badge badge-primary">Migrateur</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Espèce 9 -->
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="card species-card">
+                                <img src="img/grebe-castagneux.jpg" class="card-img-top" alt="Grèbe castagneux">
+                                <div class="card-body">
+                                    <h5 class="card-title">Grèbe castagneux</h5>
+                                    <span class="species-scientific">Tachybaptus ruficollis</span>
+                                    <p class="card-text">Petit grèbe au corps arrondi, au cou court et au bec
+                                        court et pointu.
+                                    </p>
+                                    <span class="badge badge-primary">Résident</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Espèce 10 -->
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="card species-card">
+                                <img src="img/poule-sultane.jpg" class="card-img-top" alt="Poule sultane">
+                                <div class="card-body">
+                                    <h5 class="card-title">Poule sultane</h5>
+                                    <span class="species-scientific">Porphyrio porphyrio</span>
+                                    <p class="card-text">Oiseau au plumage bleu-violet éclatant, avec un bec et
+                                        des pattes
+                                        rouges.</p>
+                                    <span class="badge badge-primary">Résident</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Espèce 11 -->
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="card species-card">
+                                <img src="img//echasse-blanche.jpg" class="card-img-top" alt="Echasse blanche">
+                                <div class="card-body">
+                                    <h5 class="card-title">Echasse blanche</h5>
+                                    <span class="species-scientific">Himantopus himantopus</span>
+                                    <p class="card-text">Oiseau élégant aux très longues pattes roses, au
+                                        plumage noir et blanc.
+                                    </p>
+                                    <span class="badge badge-primary">Migrateur</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Espèce 12 -->
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="card species-card">
+                                <img src="img/vanneau-eperonne.jpg" class="card-img-top" alt="Vanneau éperonné">
+                                <div class="card-body">
+                                    <h5 class="card-title">Vanneau éperonné</h5>
+                                    <span class="species-scientific">Vanellus spinosus</span>
+                                    <p class="card-text">Oiseau au plumage contrasté noir et blanc, avec un
+                                        ergot à l'aile.</p>
+                                    <span class="badge badge-primary">Résident</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-5">
+                        <a href="#" class="btn btn-primary btn-lg">Voir toutes les 239 espèces</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Identification Section -->
+            <section class="species-section" style="padding-top: 0;">
+                <div class="container">
+                    <div class="row mb-5">
+                        <div class="col-12">
+                            <h3 class="text-center mb-4">Comment identifier les oiseaux d'eau</h3>
+                            <div class="row">
+                                <div class="col-md-6 col-lg-3 mb-4">
+                                    <div class="card h-100">
+                                        <div class="card-body text-center">
+                                            <i class="fas fa-feather-alt fa-3x mb-3 text-primary"></i>
+                                            <h5>Morphologie</h5>
+                                            <ul class="list-unstyled">
+                                                <li>Forme et taille des ailes</li>
+                                                <li>Forme de la queue</li>
+                                                <li>Longueur du cou</li>
+                                                <li>Forme du bec</li>
+                                                <li>Type de pattes et doigts</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-lg-3 mb-4">
+                                    <div class="card h-100">
+                                        <div class="card-body text-center">
+                                            <i class="fas fa-palette fa-3x mb-3 text-primary"></i>
+                                            <h5>Apparence</h5>
+                                            <ul class="list-unstyled">
+                                                <li>Motifs et couleurs du plumage</li>
+                                                <li>Couleur des pattes</li>
+                                                <li>Couleur du bec</li>
+                                                <li>Parties nues (caroncules, etc.)</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-lg-3 mb-4">
+                                    <div class="card h-100">
+                                        <div class="card-body text-center">
+                                            <i class="fas fa-running fa-3x mb-3 text-primary"></i>
+                                            <h5>Comportement</h5>
+                                            <ul class="list-unstyled">
+                                                <li>Déplacement au sol</li>
+                                                <li>Comportement sur l'eau</li>
+                                                <li>Type de vol</li>
+                                                <li>Cris et chants</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-lg-3 mb-4">
+                                    <div class="card h-100">
+                                        <div class="card-body text-center">
+                                            <i class="fas fa-tree fa-3x mb-3 text-primary"></i>
+                                            <h5>Habitat</h5>
+                                            <ul class="list-unstyled">
+                                                <li>Répartition (solitaire, groupe)</li>
+                                                <li>Milieu fréquenté</li>
+                                                <li>Type de zone humide</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Poissons Section -->
+        <div class="tab-pane fade" id="poissons" role="tabpanel" aria-labelledby="poissons-tab">
+            <section class="species-section">
+                <div class="container">
+                    <h2 class="section-title">Les Poissons de la RNUGNPD</h2>
+                    <p class="text-center mb-0">Deux espèces de poissons de la famille des Cichlidae sont principalement
+                        rencontrées dans la réserve</p>
+
+                    <div class="row">
+                        <!-- Sarotherodon melanotheron -->
+                        <div class="col-md-6 mb-4">
+                            <div class="species-card">
+                                <img src="img/sarotherodon.jpg" class="card-img-top" alt="Sarotherodon melanotheron">
+                                <div class="card-body">
+                                    <h5 class="card-title">Sarotherodon melanotheron</h5>
+                                    <span class="species-scientific">Sarotherodon melanotheron</span>
+                                    <p class="card-text">Poisson de la famille des Cichlidés, commun dans les eaux de la
+                                        réserve. Espèce adaptée aux variations de salinité.</p>
+                                    <span class="badge badge-primary">Résident</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Coptodon guineensis -->
+                        <div class="col-md-6 mb-4">
+                            <div class="species-card">
+                                <img src="img/coptodon.png" class="card-img-top" alt="Coptodon guineensis">
+                                <div class="card-body">
+                                    <h5 class="card-title">Coptodon guineensis</h5>
+                                    <span class="species-scientific">Coptodon guineensis</span>
+                                    <p class="card-text">Autre cichlidé présent dans les eaux de la réserve. Important
+                                        pour la pêche locale et l'équilibre écologique.</p>
+                                    <span class="badge badge-primary">Résident</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-5">
+                        <div class="col-lg-8 mx-auto">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h4 class="card-title">Importance de la pêche</h4>
+                                    <p>La pêche traditionnelle est pratiquée par environ 50 pêcheurs permanents qui
+                                        génèrent des revenus de 6.000 à 10.000 FCFA par jour. Les techniques utilisées
+                                        incluent l'épervier et les filets dormants.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Reptiles Section -->
+        <div class="tab-pane fade" id="reptiles" role="tabpanel" aria-labelledby="reptiles-tab">
+            <section class="species-section">
+                <div class="container">
+                    <h2 class="section-title">Les Reptiles de la RNUGNPD</h2>
+                    <p class="text-center mb-0">Plusieurs espèces de reptiles peuplent les berges et les zones
+                        terrestres de la réserve</p>
+
+                    <div class="row">
+                        <!-- Python de Séba -->
+                        <div class="col-md-6  mb-4">
+                            <div class="species-card">
+                                <img src="img/python-seba.jpg" class="card-img-top" alt="Python de Séba">
+                                <div class="card-body">
+                                    <h5 class="card-title">Python de Séba</h5>
+                                    <span class="species-scientific">Python sebae</span>
+                                    <p class="card-text">Grand serpent constricteur non venimeux. Fréquente les zones
+                                        humides et est capable de nager.</p>
+                                    <span class="badge badge-primary">Résident</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Varan -->
+                        <div class="col-md-6 mb-4">
+                            <div class="species-card">
+                                <img src="img/Varan.jpg" class="card-img-top" alt="Varan">
+                                <div class="card-body">
+                                    <h5 class="card-title">Varan</h5>
+                                    <span class="species-scientific">Varanus spp.</span>
+                                    <p class="card-text">Grand lézard qui fréquente les zones boisées et les abords des
+                                        plans d'eau. Excellents nageurs.</p>
+                                    <span class="badge badge-primary">Résident</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Mammifères Section -->
+        <div class="tab-pane fade" id="mammiferes" role="tabpanel" aria-labelledby="mammiferes-tab">
+            <section class="species-section">
+                <div class="container">
+                    <h2 class="section-title">Les Mammifères de la RNUGNPD</h2>
+                    <p class="text-center mb-0">Quelques espèces de mammifères terrestres habitent la réserve</p>
+
+                    <div class="row">
+                        <!-- Lièvre -->
+                        <div class="col-md-6 mb-4">
+                            <div class="species-card">
+                                <img src="img/lievre.jpg" class="card-img-top" alt="Lièvre">
+                                <div class="card-body">
+                                    <h5 class="card-title">Lièvre</h5>
+                                    <span class="species-scientific">Lepus spp.</span>
+                                    <p class="card-text">Mammifère lagomorphe présent dans les zones herbeuses et
+                                        buissonnantes de la réserve. Actif surtout au crépuscule.</p>
+                                    <span class="badge badge-primary">Résident</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Rongeurs -->
+                        <div class="col-md-6 mb-4">
+                            <div class="species-card">
+                                <img src="img/rongeurs.jpg" class="card-img-top" alt="Rongeurs">
+                                <div class="card-body">
+                                    <h5 class="card-title">Rongeurs divers</h5>
+                                    <span class="species-scientific">Diverses espèces</span>
+                                    <p class="card-text">Plusieurs espèces de rongeurs (rats, écureuils...) peuplent la
+                                        réserve et jouent un rôle dans l'écosystème.</p>
+                                    <span class="badge badge-primary">Résident</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Amphibiens Section -->
+        <div class="tab-pane fade" id="amphibiens" role="tabpanel" aria-labelledby="amphibiens-tab">
+            <section class="species-section">
+                <div class="container">
+                    <h2 class="section-title">Les Amphibiens de la RNUGNPD</h2>
+                    <p class="text-center mb-0">Des amphibiens peuplent les zones humides de la réserve</p>
+
+                    <div class="row">
+                        <!-- Crapaud -->
+                        <div class="col-md-6 mx-auto mb-4">
+                            <div class="species-card">
+                                <img src="img/crapaud.jpg" class="card-img-top" alt="Crapaud">
+                                <div class="card-body">
+                                    <h5 class="card-title">Crapaud</h5>
+                                    <span class="species-scientific">Bufo spp.</span>
+                                    <p class="card-text">Amphibien anoure présent dans les zones humides de la réserve.
+                                        Important pour le contrôle des insectes.</p>
+                                    <span class="badge badge-primary">Résident</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-logo">
+                        <img src="img/logo.png" alt="Logo RNUGNPD">
+                    </div>
+                    <p>La Réserve Naturelle Urbaine de la Grande Niaye de Pikine et Dépendances est un site protégé de
+                        650 hectares abritant une biodiversité exceptionnelle en plein cœur de Dakar.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <div class="footer-links">
+                        <h5>Découverte</h5>
+                        <ul>
+                            <li><a href="decouverte.html">Présentation</a></li>
+                            <li><a href="decouverte.html#situation-geographique">Géographie</a></li>
+                            <li><a href="decouverte.html#historique">Historique</a></li>
+                            <li><a href="#">Gestion</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <div class="footer-links">
+                        <h5>Biodiversité</h5>
+                        <ul>
+                            <li><a href="faune.html">Faune</a></li>
+                            <li><a href="flore.html">Flore</a></li>
+                            <li><a href="especes-protegees.html">Espèces protégées</a></li>
+                            <li><a href="#">Écosystèmes</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <div class="footer-links">
+                        <h5>Visiteurs</h5>
+                        <ul>
+                            <li><a href="#">Horaires</a></li>
+                            <li><a href="#">Tarifs</a></li>
+                            <li><a href="#">Accès</a></li>
+                            <li><a href="#">Règlement</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 mb-4">
+                    <div class="footer-links">
+                        <h5>Ressources</h5>
+                        <ul>
+                            <li><a href="actualites.html">Actualités</a></li>
+                            <li><a href="#">Médias</a></li>
+                            <li><a href="#">Documents</a></li>
+                            <li><a href="#">Liens utiles</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright text-center">
+                <p class="mb-0">&copy; 2025 Réserve Naturelle Urbaine de la Grande Niaye de Pikine et Dépendances - Tous
+                    droits réservés | <a href="#">Mentions légales</a> | <a href="#">Politique de confidentialité</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

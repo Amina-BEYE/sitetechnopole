@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flore - Lac du Technopole</title>
+    <meta name="description"
+        content="Découvrez la flore exceptionnelle de la réserve naturelle du Lac du Technopole à Dakar.">
+    <!-- Insérer les mêmes balises d'en-tête que précédemment -->
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Open+Sans:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2a6b3f;
+            --secondary-color: #4a8c5e;
+            --accent-color: #f8b400;
+            --light-color: #f5f9f6;
+            --dark-color: #1a2e22;
+            --text-color: #333;
+            --text-light: #777;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            margin-left: -65px;
+        }
+
+
+        .navbar-brand img {
+            height: 100px;
+            /* Augmenté de 60px à 100px */
+            width: 100px;
+            /* Ajouté pour correspondre à la hauteur */
+        }
+
+        .navbar {
+
+            padding: 3px 0;
+            /* Augmenté de 15px à 25px */
+        }
+
+        .nav-link {
+            color: var(--dark-color);
+            font-weight: 700;
+            margin: 0 10px;
+            position: relative;
+            padding-left: 6px;
+            margin-right: 4px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-color);
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover:after,
+        .nav-link.active:after {
+            width: 100%;
+        }
+
+        /* Style pour le logo */
+        .logo-img {
+            height: 80px;
+            width: auto;
+        }
+
+
+
+        .nav-main-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #2a6b3f;
+            /* Couleur verte comme dans votre thème */
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            position: relative;
+            display: inline-block;
+            line-height: 1.1;
+        }
+
+        .nav-main-title:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 100%;
+            height: 2px;
+            background-color: #f8b400;
+            /* Couleur accent comme dans votre thème */
+            transform: scaleX(0.8);
+            transform-origin: left center;
+            transition: transform 0.3s ease;
+        }
+
+
+        /* Barre de recherche navbar */
+        .nav-search {
+            margin-left: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box {
+            width: 180px;
+            transition: width 0.3s;
+        }
+
+        .search-box:focus-within {
+            width: 220px;
+        }
+
+        .search-box .form-control {
+            border-radius: 20px 0 0 20px;
+            border-right: none;
+            height: 36px;
+            font-size: 0.9rem;
+        }
+
+        .search-box .btn-search {
+            border-radius: 0 20px 20px 0;
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            padding: 0 12px;
+            height: 36px;
+        }
+
+        /* Version mobile */
+        @media (max-width: 992px) {
+            .nav-search {
+                margin: 10px 0 0 0;
+                width: 100%;
+            }
+
+            .search-box {
+                width: 100% !important;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)), url('img/decouverte.jpg') no-repeat center center;
+            background-size: cover;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* ...existing code... */
+        .hero h1 {
+            font-size: 2rem;
+            margin-bottom: 14px;
+            font-weight: 700;
+            text-shadow:
+                0 0 12px #2a6b3f,
+                /* Vert brillant */
+                2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1rem;
+            margin-bottom: 18px;
+            text-shadow:
+                0 0 8px #2a6b3f,
+                /* Vert brillant */
+                1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        /* ...existing code... */
+
+        .btn-primary {
+            background-color: #0077b6;
+            /* Bleu similaire au logo */
+            border-color: #0077b6;
+            padding: 12px 30px;
+            /* Légèrement plus grand */
+            border-radius: 30px;
+            font-weight: 600;
+            /* Plus gras */
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+            /* Espacement des lettres */
+        }
+
+        .btn-primary:hover {
+            background-color: #4a8c5e;
+            /* Vert légèrement plus foncé au survol */
+            border-color: #4a8c5e;
+            transform: translateY(-3px);
+            /* Effet de levée plus prononcé */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            /* Ombre au survol */
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+            text-align: center;
+            color: var(--primary-color);
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--accent-color);
+            margin: 15px auto;
+        }
+
+        /* Cards */
+        .card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            margin-bottom: 30px;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .card-title {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+
+
+
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 60px 0 0;
+        }
+
+        .footer-logo img {
+            height: 70px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links h5 {
+            color: white;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-links h5:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent-color);
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Footer Logo */
+        /* Footer Logo - Modification pour l'adapter au fond sombre */
+        .footer-logo img {
+            height: 70px;
+            margin-bottom: 20px;
+            background-color: transparent !important;
+            mix-blend-mode: lighten;
+
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: var(--accent-color);
+            color: var(--dark-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                height: 60vh;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                height: 50vh;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .navbar-brand img {
+                height: 50px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-light">
+                <a class="navbar-brand" href="#">
+                    <div class="d-flex align-items-center">
+                        <img src="img/logo.png" alt="Logo Lac du Technopole" class="logo-img">
+                        <div class="nav-brand-text">
+                            <div class="nav-main-title">LAC DU TECHNOPOLE</div>
+                            <div class="nav-subtitle">DAKAR</div>
+                        </div>
+                    </div>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="dep.html">Accueil</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="decouverte.html#herodec" id="navbarDropdown1"
+                                role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Découverte
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown1">
+                                <li><a class="dropdown-item" href="dep.html#presentation">Présentation</a></li>
+                                <li><a class="dropdown-item" href="decouverte.html#situation-geographique">Situation
+                                        géographique</a></li>
+                                <li><a class="dropdown-item" href="decouverte.html#historique">Historique</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown2" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Biodiversité
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown2">
+                                <li><a class="dropdown-item" href="faune.html">Faune</a></li>
+                                <li><a class="dropdown-item" href="flore.html">Flore</a></li>
+                                <li><a class="dropdown-item" href="especeprotege.html">Espèces protégées</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="actualite.html">Actualités</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="dep.html#contact">Contact</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="carto.html">Cartothèque</a>
+                        </li>
+                        <li class="nav-item nav-search">
+                            <form class="d-flex">
+                                <div class="input-group search-box">
+                                    <input type="text" class="form-control" placeholder="Recherche...">
+                                    <button class="btn btn-search" type="submit">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section spécifique -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>La Flore du Lac</h1>
+                <p>Découvrez la végétation exceptionnelle de la réserve naturelle</p>
+            </div>
+        </div>
+    </section>
+    <!-- Contenu principal -->
+
+    <!-- Ecosystems Section -->
+    <section class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Écosystèmes végétaux</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <img src="https://placehold.co/400x300/4a8c5e/white?text=Zone+Humide" class="card-img-top"
+                            alt="Zone humide">
+                        <div class="card-body">
+                            <h5 class="card-title">Zones humides et plans d'eau</h5>
+                            <p class="card-text">Caractérisées par des espèces adaptées aux milieux aquatiques et
+                                semi-aquatiques comme le Typha, les nénuphars (Nymphea lotus) et diverses graminées.</p>
+                            <div>
+                                <span class="ecosystem-badge">Typha latifolia</span>
+                                <span class="ecosystem-badge">Nymphea lotus</span>
+                                <span class="ecosystem-badge">Phragmites vulgaris</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <img src="https://placehold.co/400x300/2a6b3f/white?text=Palmeraie" class="card-img-top"
+                            alt="Palmeraie">
+                        <div class="card-body">
+                            <h5 class="card-title">Palmeraies et formations arborées</h5>
+                            <p class="card-text">Dominées par le palmier à huile (Elaeis guineensis) et le cocotier
+                                (Cocos nucifera), avec une strate arbustive diversifiée comprenant diverses espèces
+                                ligneuses.</p>
+                            <div>
+                                <span class="ecosystem-badge">Elaeis guineensis</span>
+                                <span class="ecosystem-badge">Cocos nucifera</span>
+                                <span class="ecosystem-badge">Phoenix senegalensis</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <img src="https://placehold.co/400x300/4a8c5e/white?text=Dunes" class="card-img-top"
+                            alt="Cordon dunaire">
+                        <div class="card-body">
+                            <h5 class="card-title">Cordons dunaires</h5>
+                            <p class="card-text">Abritant une végétation adaptée aux sols sableux, avec des espèces
+                                comme le filao (Casuarina equisetifolia) et diverses plantes résistantes à la
+                                sécheresse.</p>
+                            <div>
+                                <span class="ecosystem-badge">Casuarina equisetifolia</span>
+                                <span class="ecosystem-badge">Calotropis procera</span>
+                                <span class="ecosystem-badge">Prosopis juliflora</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Species List Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Espèces végétales recensées</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <h3 class="mb-4">Arbres et arbustes</h3>
+                    <ul class="plant-list">
+                        <li><strong>Baobab</strong> <span class="scientific-name">(Adansonia digitata)</span></li>
+                        <li><strong>Neem</strong> <span class="scientific-name">(Azadirachta indica)</span></li>
+                        <li><strong>Filao</strong> <span class="scientific-name">(Casuarina equisetifolia)</span></li>
+                        <li><strong>Cocotier</strong> <span class="scientific-name">(Cocos nucifera)</span></li>
+                        <li><strong>Flamboyant</strong> <span class="scientific-name">(Delonix regia)</span></li>
+                        <li><strong>Eucalyptus</strong> <span class="scientific-name">(Eucalyptus globulus)</span></li>
+                        <li><strong>Leucaena</strong> <span class="scientific-name">(Leucaena leucocephala)</span></li>
+                        <li><strong>Manguier</strong> <span class="scientific-name">(Mangifera indica)</span></li>
+                        <li><strong>Moringa</strong> <span class="scientific-name">(Moringa oleifera)</span></li>
+                        <li><strong>Dattier</strong> <span class="scientific-name">(Phoenix dactylifera)</span></li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h3 class="mb-4">Plantes herbacées et autres espèces</h3>
+                    <ul class="plant-list">
+                        <li><strong>Palmier à huile</strong> <span class="scientific-name">(Elaeis guineensis)</span>
+                        </li>
+                        <li><strong>Papyrus</strong> <span class="scientific-name">(Cyperus papyrus)</span></li>
+                        <li><strong>Typha</strong> <span class="scientific-name">(Typha latifolia)</span></li>
+                        <li><strong>Nénuphar</strong> <span class="scientific-name">(Nymphea lotus)</span></li>
+                        <li><strong>Phragmite</strong> <span class="scientific-name">(Phragmites vulgaris)</span></li>
+                        <li><strong>Calotropis</strong> <span class="scientific-name">(Calotropis procera)</span></li>
+                        <li><strong>Prosopis</strong> <span class="scientific-name">(Prosopis juliflora)</span></li>
+                        <li><strong>Terminalia</strong> <span class="scientific-name">(Terminalia mantaly)</span></li>
+                        <li><strong>Bougainvillier</strong> <span class="scientific-name">(Bougainvillea
+                                spectabilis)</span></li>
+                        <li><strong>Vernonia</strong> <span class="scientific-name">(Vernonia colorata)</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <p>La réserve abrite également de nombreuses espèces cultivées comme le papayer, le bananier, et
+                    diverses plantes ornementales et maraîchères.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conservation Section -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <h2 class="section-title">Enjeux de conservation</h2>
+                    <p>La flore de la RNUGNPD fait face à plusieurs menaces :</p>
+                    <ul>
+                        <li>Pression urbaine et occupation anarchique des sols</li>
+                        <li>Prolifération d'espèces invasives comme le Typha</li>
+                        <li>Pollution des eaux et des sols due aux activités humaines</li>
+                        <li>Utilisation d'intrants chimiques dans l'agriculture</li>
+                        <li>Dégradation des habitats naturels</li>
+                    </ul>
+                    <p>Des actions de conservation sont mises en place pour préserver cette biodiversité unique en
+                        milieu urbain, incluant le reboisement, la lutte contre les espèces invasives, et la
+                        sensibilisation des acteurs locaux.</p>
+                    <div class="text-center mt-4">
+                        <a href="especes-protegees.html" class="btn btn-primary">
+                            Découvrir les espèces protégées <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Le reste du code (footer, scripts) identique -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-logo">
+                        <img src="img/logo.png" alt="Logo Lac du Technopole">
+                    </div>
+                    <p>La Réserve Naturelle du Lac du Technopole est un site protégé abritant une biodiversité
+                        exceptionnelle en plein cœur de Dakar.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <div class="footer-links">
+                        <h5>Découverte</h5>
+                        <ul>
+                            <li><a href="presentation.html">Présentation</a></li>
+                            <li><a href="situation-geographique.html">Géographie</a></li>
+                            <li><a href="historique.html">Historique</a></li>
+                            <li><a href="#">Gestion</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <div class="footer-links">
+                        <h5>Biodiversité</h5>
+                        <ul>
+                            <li><a href="faune.html">Oiseaux</a></li>
+                            <li><a href="flore.html">Plantes</a></li>
+                            <li><a href="especes-protegees.html">Espèces protégées</a></li>
+                            <li><a href="#">Écosystèmes</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <div class="footer-links">
+                        <h5>Visiteurs</h5>
+                        <ul>
+                            <li><a href="#">Horaires</a></li>
+                            <li><a href="#">Tarifs</a></li>
+                            <li><a href="#">Accès</a></li>
+                            <li><a href="#">Règlement</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 mb-4">
+                    <div class="footer-links">
+                        <h5>Ressources</h5>
+                        <ul>
+                            <li><a href="actualites.html">Actualités</a></li>
+                            <li><a href="#">Médias</a></li>
+                            <li><a href="#">Documents</a></li>
+                            <li><a href="#">Liens utiles</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright text-center">
+                <p class="mb-0">&copy; 2025 Réserve Naturelle du Lac du Technopole - Tous droits réservés | <a
+                        href="#">Mentions légales</a> | <a href="#">Politique de confidentialité</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS (identique à l'accueil) -->
+    <script>
+        // Active navbar link on scroll
+        document.addEventListener('DOMContentLoaded', function () {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            window.addEventListener('scroll', function () {
+                let current = '';
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+
+                    if (pageYOffset >= (sectionTop - 100)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+            // Animation de la recherche
+            document.querySelector('.search-box input').addEventListener('focus', function () {
+                this.parentElement.style.width = '220px';
+            });
+
+            document.querySelector('.search-box input').addEventListener('blur', function () {
+                if (!this.value) {
+                    this.parentElement.style.width = '180px';
+                }
+            });
+
+
+            // Smooth scrolling for anchor links
+            // ...existing code...
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    // Empêche seulement si le lien est interne (pas de .html avant le #)
+                    if (this.getAttribute('href').charAt(0) === '#') {
+                        e.preventDefault();
+                        const targetId = this.getAttribute('href');
+                        if (targetId === '#') return;
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+            // ...existing code...
+        });
+    </script>
+</body>
+
+</html>
